@@ -1,33 +1,42 @@
-﻿// ============================================================================
-// Kịch bản 3: Spike Test (spike_test.js) - EShop Performance Testing
+// ============================================================================
+// Kịch bản 3: Spike & Stress Test (spike_test.js) - EShop Performance Testing
 // Student: Truong Thanh Phat (23120319) - Nhóm 07
 // ============================================================================
-// Mục tiêu kỹ thuật:
-// - Kiểm tra khả năng chịu sốc tải đột ngột (tăng gấp 10 lần từ 50 lên 500 VUs trong 30s)
-// - Kích hoạt và đo lường hiện tượng thắt cổ chai cơ sở dữ liệu:
-//   "SQLite Lock Contention / SQLITE_BUSY: database is locked" khi có nhiều VU cùng ghi đơn hàng
-// - Quan sát khả năng tự phục hồi (Recovery Time) của hệ thống khi giảm tải về bình thường
+// Mục tiêu kỹ thuật (Flash Sale Sốc Tải Thực):
+// - Tăng vọt đột ngột gấp 20 lần tải nền: từ 50 lên 1,000 VUs chỉ trong 15 giây
+// - Đổi Workload Mix sang hành vi săn Flash Sale: 40% Search - 10% Detail - 50% Cart & Checkout
+// - Rút ngắn Think Time (0.1s - 0.3s) để đẩy áp lực thật lên:
+//   1. CPU đơn luồng Node.js Event Loop (chạm ngưỡng 80% - 100% 1 core)
+//   2. Khóa ghi đơn luồng SQLite (SQLite Write Lock / P95-P99 vượt trần SLO 500ms)
+//   3. Rò rỉ RAM tại biến toàn cục userCarts (RAM tăng vọt vượt mốc 300 MB)
+// - Quan sát pha Recovery (hạ từ 1,000 -> 50 -> 0 VUs): Latency & CPU phục hồi
+//   nhưng RAM không hạ về mức ban đầu do userCarts không được giải phóng.
 //
-// Mô hình tải (Stages - Tổng thời gian: 5 phút):
-// 1. Stage 1 (1m00s): Giữ 50 VUs (Mức tải nền bình thường)
-// 2. Stage 2 (0m30s): Tăng vọt đột biến từ 50 lên 500 VUs (Spike Ramp-up)
-// 3. Stage 3 (2m00s): Duy trì mức sốc tải đỉnh 500 VUs (Peak Spike)
-// 4. Stage 4 (1m30s): Giảm tải dần về 0 và quan sát phục hồi (Recovery Phase)
+// Mô hình tải (Stages - Tổng thời gian: 3 phút 15 giây):
+// 1. Stage 1 (30s):   Warm-up lên 50 VUs (Tải nền bình thường)
+// 2. Stage 2 (15s):   Sốc tải dốc đứng 50 -> 1,000 VUs (Flash Sale 00:00)
+// 3. Stage 3 (1m30s): Duy trì đỉnh sốc tải 1,000 VUs (Peak Stress)
+// 4. Stage 4 (45s):   Hạ tải về 50 VUs (Quan sát phục hồi dưới tải nền)
+// 5. Stage 5 (15s):   Hạ tải về 0 VU (Kết thúc an toàn)
 // ============================================================================
 
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 import { Counter, Rate, Trend } from 'k6/metrics';
+import { htmlReport } from '../bundle.js';
+import { textSummary } from 'https://jslib.k6.io/k6-summary/0.0.1/index.js';
 
 // ---------------------------------------------------------------- CONFIG ---
 const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';
 const COUPON_CODE = __ENV.COUPON_CODE || 'SAVE10';
+const PEAK_VUS = parseInt(__ENV.PEAK_VUS || '1000', 10);
 
+// Flash Sale Workload Mix: 40% Search, 10% Detail, 50% Cart & Checkout
 const WORKLOAD_MIX = {
-  browse: 0.70, // 70% Search
-  detail: 0.25, // 25% Detail
-  // Còn lại 5% là Checkout
+  browse: 0.40,
+  detail: 0.10,
+  // Còn lại 50% là Cart & Checkout để ép SQLite Write Lock + RAM userCarts
 };
 
 const KEYWORDS = ['iphone', 'samsung', 'macbook', 'airpods', 'keychron', 'pro'];
@@ -37,17 +46,21 @@ const FALLBACK_PRODUCTS = [
   { id: 3, name: 'MacBook Pro M3', price: 45000000 },
 ];
 
-// Nạp danh sách 101 tài khoản từ users.csv
+// Metadata đơn hàng (~3 KB/item) mô phỏng dữ liệu giỏ hàng thực tế (cấu hình biến thể,
+// khuyến mãi, ghi chú giao hàng) -> khuếch đại rõ rò rỉ RAM tại userCarts trong server.js
+const FLASH_SALE_METADATA = 'FLASH_SALE_2026_VARIANT_PRO_MAX_256GB_TITANIUM_'.repeat(65);
+
+// Nạp danh sách 501 tài khoản từ users.csv
 const users = new SharedArray('eshop_users', function () {
-  const content = open('./users.csv');
+  const content = open('../users.csv');
   const lines = content.split('\n').slice(1).filter((l) => l.trim().length > 0);
   return lines.map((line) => {
     const [email, password, id] = line.trim().split(',');
-    return { email, password, id: parseInt(id) };
+    return { email, password, id: parseInt(id, 10) };
   });
 });
 
-// Custom Metrics để bắt lỗi nghẽn SQLite và đo thời gian phục hồi
+// Custom Metrics để bắt lỗi nghẽn SQLite & đo độ trễ checkout dưới áp lực cực đại
 const sqliteLockErrors = new Counter('sqlite_lock_errors_total');
 const checkoutFailureRate = new Rate('checkout_failure_rate');
 const spikeCheckoutLatency = new Trend('spike_checkout_latency_ms');
@@ -60,22 +73,21 @@ export const options = {
       executor: 'ramping-vus',
       startVUs: 0,
       stages: [
-        { duration: '1m', target: 50 },   // 1 phút đầu: Tải bình thường 50 VUs
-        { duration: '30s', target: 500 }, // Sốc tải đột ngột lên 500 VUs trong 30 giây
-        { duration: '2m', target: 500 },  // Duy trì đỉnh sốc tải 500 VUs trong 2 phút
-        { duration: '1m30s', target: 0 }, // Giảm tải về 0 và đo thời gian phục hồi
+        { duration: '30s', target: 50 },         // Pha 1: Tải nền bình thường 50 VUs
+        { duration: '15s', target: PEAK_VUS },   // Pha 2: Sốc tải dốc đứng 50 -> 1,000 VUs (15s)
+        { duration: '1m30s', target: PEAK_VUS }, // Pha 3: Duy trì đỉnh sốc tải 1,000 VUs (90s)
+        { duration: '45s', target: 50 },         // Pha 4: Hạ về tải nền 50 VUs đo độ phục hồi
+        { duration: '15s', target: 0 },          // Pha 5: Hạ tải về 0
       ],
       gracefulStop: '30s',
     },
   },
   thresholds: {
-    // Trong Spike Test, tỷ lệ lỗi và độ trễ toàn cục cho phép tăng trong giai đoạn đỉnh
-    // Nhưng tỷ lệ lỗi tổng thể không được vượt quá 10%
+    // Ngưỡng quan sát cho Spike Test (giữ nguyên SLO để thấy rõ thời điểm vi phạm dưới sốc tải)
+    http_req_duration: ['p(95)<500'],
     http_req_failed: ['rate<0.10'],
     checks: ['rate>0.90'],
-
-    // Giám sát riêng độ trễ endpoint checkout (nơi chịu ảnh hưởng trực tiếp của khóa SQLite)
-    'http_req_duration{endpoint:checkout}': ['p(95)<3000'], // Cho phép trần 3s khi nghẽn ghi
+    'http_req_duration{endpoint:checkout}': ['p(95)<3000'],
   },
   summaryTrendStats: ['avg', 'min', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
 };
@@ -88,8 +100,10 @@ export function setup() {
   try {
     const list = res.json();
     if (Array.isArray(list) && list.length > 0) products = list;
-  } catch (_) {}
-  console.log(`[Spike Setup] Chuẩn bị sốc tải 500 VUs với ${products.length} sản phẩm và ${users.length} tài khoản.`);
+  } catch (_) { }
+  console.log(
+    `[Spike Setup] Chuẩn bị sốc tải đỉnh ${PEAK_VUS} VUs (40% Search / 10% Detail / 50% Checkout) với ${products.length} sản phẩm và ${users.length} tài khoản.`
+  );
   return { products };
 }
 
@@ -110,16 +124,21 @@ function loginVU(email, password) {
   const res = http.post(`${BASE_URL}/api/login`, payload, {
     headers: { 'Content-Type': 'application/json' },
     tags: { endpoint: 'login' },
+    timeout: '10s',
   });
 
   const ok = check(res, {
     '[Login] status 200': (r) => r.status === 200,
   });
 
-  if (ok && res.json('token')) {
-    token = res.json('token');
-    const user = res.json('user');
-    currentUserId = user ? user.id : 2;
+  if (ok) {
+    try {
+      const body = res.json();
+      if (body && body.token) {
+        token = body.token;
+        currentUserId = body.user ? body.user.id : 2;
+      }
+    } catch (_) { }
   }
 }
 
@@ -131,6 +150,7 @@ function actionSearch() {
   const res = http.get(`${BASE_URL}/api/products?search=${encodeURIComponent(q)}`, {
     headers: authHeaders(),
     tags: { endpoint: 'search' },
+    timeout: '10s',
   });
   check(res, { '[Search] status 200': (r) => r.status === 200 });
 }
@@ -140,6 +160,7 @@ function actionProductDetail(products) {
   const res = http.get(`${BASE_URL}/api/products/${item.id}`, {
     headers: authHeaders(),
     tags: { endpoint: 'product_detail' },
+    timeout: '10s',
   });
   check(res, { '[Detail] status 200': (r) => r.status === 200 });
 }
@@ -148,14 +169,20 @@ function actionCheckoutFlow(products) {
   const item = pick(products);
   const price = item.price || 500000;
 
-  // 1. Add to cart
-  http.post(
+  // 1. Add to cart (đẩy payload thực tế vào userCarts in-memory trong server.js)
+  const cartRes = http.post(
     `${BASE_URL}/api/cart`,
-    JSON.stringify({ id: item.id, name: item.name, price: price, quantity: 1 }),
-    { headers: authHeaders(), tags: { endpoint: 'add_to_cart' } }
+    JSON.stringify({
+      id: item.id,
+      name: item.name,
+      price: price,
+      quantity: 1,
+      flash_sale_note: FLASH_SALE_METADATA,
+      timestamp: Date.now(),
+    }),
+    { headers: authHeaders(), tags: { endpoint: 'add_to_cart' }, timeout: '10s' }
   );
-
-  sleep(0.3);
+  check(cartRes, { '[Cart] status 200': (r) => r.status === 200 });
 
   // 2. Apply Coupon
   let finalAmount = price;
@@ -163,14 +190,15 @@ function actionCheckoutFlow(products) {
     const couponRes = http.post(
       `${BASE_URL}/api/apply-coupon`,
       JSON.stringify({ code: COUPON_CODE, total_amount: price, user_id: currentUserId }),
-      { headers: authHeaders(), tags: { endpoint: 'apply_coupon' } }
+      { headers: authHeaders(), tags: { endpoint: 'apply_coupon' }, timeout: '10s' }
     );
-    if (couponRes.status === 200 && couponRes.json('final_amount')) {
-      finalAmount = couponRes.json('final_amount');
+    if (couponRes.status === 200) {
+      try {
+        const cBody = couponRes.json();
+        if (cBody && cBody.final_amount) finalAmount = cBody.final_amount;
+      } catch (_) { }
     }
   }
-
-  sleep(0.3);
 
   // 3. Checkout - ĐIỂM NÓNG GÂY NGHẼN KHÓA GHI SQLITE
   const startCheckout = Date.now();
@@ -180,18 +208,20 @@ function actionCheckoutFlow(products) {
       total_amount: finalAmount,
       shipping_address: '123 Cao Thang, Quan 3, TP.HCM',
     }),
-    { headers: authHeaders(), tags: { endpoint: 'checkout' } }
+    { headers: authHeaders(), tags: { endpoint: 'checkout' }, timeout: '10s' }
   );
 
   const duration = Date.now() - startCheckout;
   spikeCheckoutLatency.add(duration);
 
-  // Bắt lỗi khóa ghi SQLite: SQLITE_BUSY hoặc lỗi 500 từ server
-  const isLocked = checkoutRes.status === 500 || (checkoutRes.body && checkoutRes.body.includes('SQLITE_BUSY'));
+  const isLocked =
+    checkoutRes.status === 500 ||
+    checkoutRes.status === 0 ||
+    (checkoutRes.body && checkoutRes.body.includes('SQLITE_BUSY'));
+
   if (isLocked) {
     sqliteLockErrors.add(1);
     checkoutFailureRate.add(1);
-    console.warn(`[SQLite Bottleneck Detected] Lỗi khóa ghi SQLite tại VU ${__VU}: HTTP ${checkoutRes.status}`);
   } else {
     const isOk = check(checkoutRes, {
       '[Checkout] status 200': (r) => r.status === 200,
@@ -201,21 +231,21 @@ function actionCheckoutFlow(products) {
   }
 
   // 4. My orders
-  http.get(`${BASE_URL}/api/orders/my-orders`, {
+  const ordersRes = http.get(`${BASE_URL}/api/orders/my-orders`, {
     headers: authHeaders(),
     tags: { endpoint: 'my_orders' },
+    timeout: '10s',
   });
+  check(ordersRes, { '[Orders] status 200': (r) => r.status === 200 });
 }
 
 // ------------------------------------------------------------- MAIN LOOP ---
 export default function (data) {
-  // Stagger startup ngẫu nhiên trong 3 giây
   if (isFirstRun) {
-    sleep(Math.random() * 3);
+    sleep(Math.random() * 1.5);
     isFirstRun = false;
   }
 
-  // Mỗi VU lấy 1 tài khoản từ 101 user (vòng tròn modulo khi có 500 VUs)
   if (!token) {
     const user = users[(__VU - 1) % users.length];
     loginVU(user.email, user.password);
@@ -230,6 +260,14 @@ export default function (data) {
     actionCheckoutFlow(data.products);
   }
 
-  // Think time ngẫu nhiên 1 - 2.5 giây
-  sleep(Math.random() * 1.5 + 1);
+  // Think time ngắn kiểu Flash Sale (100ms - 300ms) để đẩy RPS & áp lực CPU/RAM lên mức sốc
+  sleep(Math.random() * 0.2 + 0.1);
+}
+
+// ----------------------------------------------------------- HTML REPORT ---
+export function handleSummary(data) {
+  return {
+    'spike_report.html': htmlReport(data),
+    stdout: textSummary(data, { indent: ' ', enableColors: true }),
+  };
 }
