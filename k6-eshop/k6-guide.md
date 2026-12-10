@@ -94,7 +94,6 @@ k6-eshop/
 │
 ├── server_hardware_metrics.csv    # Dữ liệu log CPU/RAM máy chủ liên tục (1,393 mẫu) lưu từ phiên chạy tổng hợp ban đầu
 ├── SLO_Report.md                  # Báo cáo SLO 1 trang tổng hợp ma trận 4 kịch bản, đối chiếu 5 tiêu chí SLO và phân rã từng Endpoint
-├── phat-logtime.md                # Nhật ký ghi nhận quá trình và thời gian thực hiện thực nghiệm phần k6
 └── k6-guide.md                    # Sổ tay hướng dẫn cài đặt, thực thi và phân tích kết quả Grafana k6 (tài liệu này)
 ```
 
@@ -372,6 +371,7 @@ Khi k6 hoàn tất, bảng tổng kết sẽ hiển thị các khối thông tin
 * **Giải pháp trong script:**
   * File `users.csv` chứa 101 tài khoản độc lập đã được nạp sẵn vào cơ sở dữ liệu (`user1@eshop.com` ... `user100@eshop.com`).
   * Trong k6, thư viện `SharedArray` tải dữ liệu một lần vào bộ nhớ:
+
     ```javascript
     import { SharedArray } from 'k6/data';
 
@@ -380,6 +380,7 @@ Khi k6 hoàn tất, bảng tổng kết sẽ hiển thị các khối thông tin
     });
     ```
   * Cấp phát tài khoản riêng cho từng VU bằng công thức:
+
     ```javascript
     const currentUser = users[(__VU - 1) % users.length];
     ```
@@ -577,15 +578,15 @@ Khác với Baseline Load Test (duy trì tải đều đặn), **Spike Test** l�
 
 ## 9. Bảng So sánh Tổng hợp Bộ 4 Kịch bản Kiểm thử Tải EShop
 
-| Tiêu chí                                      | 1. Smoke Test                                  | 2. Baseline Load Test                                          | 3. Spike Test                                              | 4. Endurance Test                                              |
-| :---------------------------------------------- | :--------------------------------------------- | :------------------------------------------------------------- | :--------------------------------------------------------- | :------------------------------------------------------------- |
-| **File script**                           | `smoke_test/smoke_test.js`                     | `baseline_load_test/baseline_load.js`                          | `spike_test/spike_test.js`                                 | `endurance_test/endurance_test.js`                             |
-| **Số lượng Virtual Users (VUs)**       | 1 VU                                           | 50 VUs                                                         | 50 $\rightarrow$ 1,000 VUs (Flash Sale)                    | 50 VUs                                                         |
-| **Tổng thời gian chạy**                | 1 phút (hoặc 1 iter ~4s)                       | 5 phút                                                         | 3 phút 15 giây                                             | 30 phút                                                        |
-| **Phân bổ tỷ lệ tải (Workload Mix)** | Chạy tuần tự 100% 7 bước                       | 70% Search, 25% Detail, 5% Checkout                            | 40% Search, 10% Detail, 50% Cart & Checkout                | 70% Search, 25% Detail, 5% Cart & Checkout                     |
-| **Mục tiêu kỹ thuật cốt lõi**       | Kiểm tra thông mạch 7 API, xác thực token      | Đo đạc hiệu năng chuẩn để đối chiếu Pass/Fail SLO              | Ép bão hòa Event Loop, khóa ghi SQLite & RAM `userCarts`   | Phát hiện suy giảm độ trễ & rò rỉ bộ nhớ chậm (Memory Leak)    |
-| **Chỉ số trọng tâm**                  | Tỷ lệ Checks đạt 100%, 0% lỗi                  | Throughput $\ge 20$, $P95 < 500\text{ ms}$, Lỗi $< 1\%$        | P95 vượt ngưỡng, Node Core CPU (`109%`), RAM không hạ      | Xu hướng RAM ($< 300\text{ MB}$), độ dốc rò rỉ & $P95$ ổn định |
-| **Lệnh chạy (từ `k6-eshop/`)**        | `k6 run smoke_test/smoke_test.js`              | `k6 run baseline_load_test/baseline_load.js`                   | `k6 run spike_test/spike_test.js`                          | `k6 run endurance_test/endurance_test.js`                      |
+| Tiêu chí                                      | 1. Smoke Test                                  | 2. Baseline Load Test                                          | 3. Spike Test                                                  | 4. Endurance Test                                                            |
+| :---------------------------------------------- | :--------------------------------------------- | :------------------------------------------------------------- | :------------------------------------------------------------- | :--------------------------------------------------------------------------- |
+| **File script**                           | `smoke_test/smoke_test.js`                   | `baseline_load_test/baseline_load.js`                        | `spike_test/spike_test.js`                                   | `endurance_test/endurance_test.js`                                         |
+| **Số lượng Virtual Users (VUs)**       | 1 VU                                           | 50 VUs                                                         | 50 $\rightarrow$ 1,000 VUs (Flash Sale)                      | 50 VUs                                                                       |
+| **Tổng thời gian chạy**                | 1 phút (hoặc 1 iter ~4s)                     | 5 phút                                                        | 3 phút 15 giây                                               | 30 phút                                                                     |
+| **Phân bổ tỷ lệ tải (Workload Mix)** | Chạy tuần tự 100% 7 bước                  | 70% Search, 25% Detail, 5% Checkout                            | 40% Search, 10% Detail, 50% Cart & Checkout                    | 70% Search, 25% Detail, 5% Cart & Checkout                                   |
+| **Mục tiêu kỹ thuật cốt lõi**       | Kiểm tra thông mạch 7 API, xác thực token | Đo đạc hiệu năng chuẩn để đối chiếu Pass/Fail SLO   | Ép bão hòa Event Loop, khóa ghi SQLite & RAM `userCarts` | Phát hiện suy giảm độ trễ & rò rỉ bộ nhớ chậm (Memory Leak)       |
+| **Chỉ số trọng tâm**                  | Tỷ lệ Checks đạt 100%, 0% lỗi             | Throughput $\ge 20$, $P95 < 500\text{ ms}$, Lỗi $< 1\%$ | P95 vượt ngưỡng, Node Core CPU (`109%`), RAM không hạ  | Xu hướng RAM ($< 300\text{ MB}$), độ dốc rò rỉ & $P95$ ổn định |
+| **Lệnh chạy (từ `k6-eshop/`)**       | `k6 run smoke_test/smoke_test.js`            | `k6 run baseline_load_test/baseline_load.js`                 | `k6 run spike_test/spike_test.js`                            | `k6 run endurance_test/endurance_test.js`                                  |
 
 ---
 
