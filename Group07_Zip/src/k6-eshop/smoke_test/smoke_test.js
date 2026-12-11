@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // Kịch bản 1: Smoke Test (smoke_test.js) - EShop Performance Testing
 // Student: Truong Thanh Phat (23120319) - Nhóm 07
 // ============================================================================
@@ -24,7 +24,7 @@ const COUPON_CODE = __ENV.COUPON_CODE || 'SAVE10';
 
 // Đọc dữ liệu tài khoản từ users.csv bằng SharedArray (Data-driven testing)
 const users = new SharedArray('eshop_users', function () {
-  const fileContent = open('./users.csv');
+  const fileContent = open('../users.csv');
   const lines = fileContent.split('\n').slice(1).filter((l) => l.trim().length > 0);
   return lines.map((line) => {
     const [email, password, id] = line.trim().split(',');

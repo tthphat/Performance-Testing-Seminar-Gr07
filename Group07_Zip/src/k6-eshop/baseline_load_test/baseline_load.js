@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // Kịch bản 2: Baseline Load Test (baseline_load.js)
 // EShop Performance Testing - Milestone M3 & M5
 // Student: Truong Thanh Phat (23120319) - Nhom 07
@@ -17,7 +17,7 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 import { Counter, Rate, Trend } from 'k6/metrics';
-import { htmlReport } from './bundle.js';
+import { htmlReport } from '../bundle.js';
 import { textSummary } from 'https://jslib.k6.io/k6-summary/0.0.1/index.js';
 
 // ---------------------------------------------------------------- CONFIG ---
@@ -41,7 +41,7 @@ const FALLBACK_PRODUCTS = [
 
 // Nạp danh sách tài khoản từ users.csv (Data-driven testing)
 const users = new SharedArray('eshop_users', function () {
-  const content = open('./users.csv');
+  const content = open('../users.csv');
   const lines = content.split('\n').slice(1).filter((l) => l.trim().length > 0);
   return lines.map((line) => {
     const [email, password, id] = line.trim().split(',');
