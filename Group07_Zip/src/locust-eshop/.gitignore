@@ -1,6 +1,3 @@
 .venv/
 __pycache__/
 *.pyc
-users.csv
-results/*
-!results/.gitkeep

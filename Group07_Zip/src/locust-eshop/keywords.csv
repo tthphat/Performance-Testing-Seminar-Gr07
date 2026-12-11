@@ -1,0 +1,20 @@
+tier,keyword,weight
+empty,,30
+broad,Product 0,15
+broad,Stress,10
+medium,Product 001,2
+medium,Product 002,2
+medium,Product 003,2
+medium,Product 004,2
+medium,Product 005,2
+medium,Product 006,2
+medium,Product 007,2
+medium,Product 008,2
+medium,Product 009,2
+medium,Product 010,2
+narrow,iphone,4
+narrow,samsung,4
+narrow,macbook,3
+narrow,tai nghe,3
+narrow,keychron,3
+nomatch,xyz123notfound,3

@@ -1,0 +1,164 @@
+{
+  "scenario": "stress",
+  "total": {
+    "requests": 42101,
+    "failures": 0,
+    "error_pct": 0.0,
+    "p95_ms": 4723,
+    "p99_ms": 7589
+  },
+  "phases": {
+    "flow": {
+      "requests": 50,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 26,
+      "p99_ms": 47
+    },
+    "S1-Baseline/ramp": {
+      "requests": 112,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 47,
+      "p99_ms": 62
+    },
+    "S1-Baseline/hold": {
+      "requests": 6278,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 74,
+      "p99_ms": 106
+    },
+    "S2-Moderate/ramp": {
+      "requests": 678,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 399,
+      "p99_ms": 496
+    },
+    "S2-Moderate/hold": {
+      "requests": 13270,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 664,
+      "p99_ms": 814
+    },
+    "S3-High/ramp": {
+      "requests": 1117,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 681,
+      "p99_ms": 769
+    },
+    "S3-High/hold": {
+      "requests": 7947,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 2787,
+      "p99_ms": 3344
+    },
+    "S4-Heavy/ramp": {
+      "requests": 520,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 2927,
+      "p99_ms": 3933
+    },
+    "S4-Heavy/hold": {
+      "requests": 8241,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 3845,
+      "p99_ms": 5339
+    },
+    "S5-VeryHeavy/ramp": {
+      "requests": 692,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 4126,
+      "p99_ms": 5889
+    },
+    "S5-VeryHeavy/hold": {
+      "requests": 3191,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 8016,
+      "p99_ms": 8749
+    },
+    "drain": {
+      "requests": 5,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 9017,
+      "p99_ms": 9017
+    }
+  },
+  "assessment": {
+    "status": "OBSERVATION",
+    "p95_limit_ms": 500.0,
+    "error_limit_pct": 1.0
+  },
+  "assessment_phase": "all",
+  "active_seconds": 286.5470000000005,
+  "drain_seconds": 0.23400000000037835,
+  "stress_events": [
+    {
+      "kind": "target_reached",
+      "stage": "S1-Baseline",
+      "time_s": 2.0076131999994686,
+      "vus": 50
+    },
+    {
+      "kind": "target_reached",
+      "stage": "S2-Moderate",
+      "time_s": 66.34484650000013,
+      "vus": 150
+    },
+    {
+      "kind": "slo_breach",
+      "window_seconds": 10,
+      "time_s": 67,
+      "stage": "S2-Moderate",
+      "vus": 150,
+      "rps": 115.3,
+      "p95_ms": 529,
+      "err_pct": 0.0
+    },
+    {
+      "kind": "target_reached",
+      "stage": "S3-High",
+      "time_s": 130.8280324999996,
+      "vus": 300
+    },
+    {
+      "kind": "breaking_point",
+      "window_seconds": 10,
+      "time_s": 147,
+      "stage": "S3-High",
+      "vus": 300,
+      "rps": 149.4,
+      "p95_ms": 2229,
+      "err_pct": 0.0
+    },
+    {
+      "kind": "target_reached",
+      "stage": "S4-Heavy",
+      "time_s": 195.44439919999968,
+      "vus": 500
+    },
+    {
+      "kind": "target_reached",
+      "stage": "S5-VeryHeavy",
+      "time_s": 261.08152750000045,
+      "vus": 800
+    },
+    {
+      "kind": "auto_stop",
+      "time_s": 286.2926330999999,
+      "vus": 800,
+      "p95_ms": 8365,
+      "error_pct": 0.0
+    }
+  ],
+  "phase_assignment": "request completion time; percentile histogram rounded to 1ms"
+}
