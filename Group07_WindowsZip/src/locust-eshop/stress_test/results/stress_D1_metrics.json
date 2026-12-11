@@ -1,0 +1,190 @@
+{
+  "scenario": "stress",
+  "total": {
+    "requests": 124583,
+    "failures": 0,
+    "error_pct": 0.0,
+    "p95_ms": 3454,
+    "p99_ms": 4046
+  },
+  "phases": {
+    "flow": {
+      "requests": 60,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 13,
+      "p99_ms": 19
+    },
+    "S1-Baseline/ramp": {
+      "requests": 115,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 17,
+      "p99_ms": 22
+    },
+    "S1-Baseline/hold": {
+      "requests": 6662,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 27,
+      "p99_ms": 35
+    },
+    "S2-Moderate/ramp": {
+      "requests": 1029,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 74,
+      "p99_ms": 96
+    },
+    "S2-Moderate/hold": {
+      "requests": 18797,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 83,
+      "p99_ms": 120
+    },
+    "S3-High/ramp": {
+      "requests": 1479,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 396,
+      "p99_ms": 471
+    },
+    "S3-High/hold": {
+      "requests": 19540,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 675,
+      "p99_ms": 989
+    },
+    "S4-Heavy/ramp": {
+      "requests": 1148,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 1298,
+      "p99_ms": 1514
+    },
+    "S4-Heavy/hold": {
+      "requests": 21115,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 1293,
+      "p99_ms": 1650
+    },
+    "S5-VeryHeavy/ramp": {
+      "requests": 1929,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 1560,
+      "p99_ms": 1826
+    },
+    "S5-VeryHeavy/hold": {
+      "requests": 21090,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 2153,
+      "p99_ms": 3090
+    },
+    "S6-Extreme/ramp": {
+      "requests": 1878,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 2426,
+      "p99_ms": 3173
+    },
+    "S6-Extreme/hold": {
+      "requests": 20025,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 4135,
+      "p99_ms": 5136
+    },
+    "S-Recovery/ramp": {
+      "requests": 3017,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 3927,
+      "p99_ms": 5006
+    },
+    "S-Recovery/hold": {
+      "requests": 6699,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 29,
+      "p99_ms": 37
+    }
+  },
+  "assessment": {
+    "status": "OBSERVATION",
+    "p95_limit_ms": 500.0,
+    "error_limit_pct": 1.0
+  },
+  "assessment_phase": "all",
+  "active_seconds": 458.4529999999995,
+  "drain_seconds": 0.09399999999914144,
+  "stress_events": [
+    {
+      "kind": "target_reached",
+      "stage": "S1-Baseline",
+      "time_s": 2.0167609000000084,
+      "vus": 50
+    },
+    {
+      "kind": "target_reached",
+      "stage": "S2-Moderate",
+      "time_s": 66.3739882000009,
+      "vus": 150
+    },
+    {
+      "kind": "target_reached",
+      "stage": "S3-High",
+      "time_s": 130.60221190000084,
+      "vus": 300
+    },
+    {
+      "kind": "slo_breach",
+      "window_seconds": 10,
+      "time_s": 133,
+      "stage": "S3-High",
+      "vus": 300,
+      "rps": 332.8,
+      "p95_ms": 513,
+      "err_pct": 0.0
+    },
+    {
+      "kind": "target_reached",
+      "stage": "S4-Heavy",
+      "time_s": 194.8656241000008,
+      "vus": 500
+    },
+    {
+      "kind": "target_reached",
+      "stage": "S5-VeryHeavy",
+      "time_s": 260.21967720000066,
+      "vus": 800
+    },
+    {
+      "kind": "breaking_point",
+      "window_seconds": 10,
+      "time_s": 263,
+      "stage": "S5-VeryHeavy",
+      "vus": 800,
+      "rps": 373.1,
+      "p95_ms": 2064,
+      "err_pct": 0.0
+    },
+    {
+      "kind": "target_reached",
+      "stage": "S6-Extreme",
+      "time_s": 325.41673920000176,
+      "vus": 1200
+    },
+    {
+      "kind": "target_reached",
+      "stage": "S-Recovery",
+      "time_s": 398.08486710000034,
+      "vus": 50
+    }
+  ],
+  "phase_assignment": "request completion time; percentile histogram rounded to 1ms"
+}

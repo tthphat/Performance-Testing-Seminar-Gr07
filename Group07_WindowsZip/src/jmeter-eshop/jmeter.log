@@ -1,0 +1,1366 @@
+2026-12-11 20:32:00,960 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-11 20:32:01,016 INFO o.a.j.JMeter: Loading user properties from: D:\JMeter\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\user.properties
+2026-12-11 20:32:01,018 INFO o.a.j.JMeter: Loading system properties from: D:\JMeter\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\system.properties
+2026-12-11 20:32:01,034 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-11 20:32:01,034 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-11 20:32:01,034 INFO o.a.j.JMeter: java.version=23
+2026-12-11 20:32:01,034 INFO o.a.j.JMeter: java.vm.name=Java HotSpot(TM) 64-Bit Server VM
+2026-12-11 20:32:01,034 INFO o.a.j.JMeter: os.name=Windows 11
+2026-12-11 20:32:01,034 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-11 20:32:01,035 INFO o.a.j.JMeter: os.version=10.0
+2026-12-11 20:32:01,035 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-11 20:32:01,035 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-11 20:32:01,035 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-11 20:32:01,035 INFO o.a.j.JMeter: Available Processors =16
+2026-12-11 20:32:01,056 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-11 20:32:01,057 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-11 20:32:01,057 INFO o.a.j.JMeter: JMeterHome=D:\JMeter\apache-jmeter-5.6.3\apache-jmeter-5.6.3
+2026-12-11 20:32:01,057 INFO o.a.j.JMeter: user.dir  =D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop
+2026-12-11 20:32:01,058 INFO o.a.j.JMeter: PWD       =D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop
+2026-12-11 20:32:17,073 INFO o.a.j.JMeter: IP: 192.168.1.6 Name: DESKTOP-33CEPSM FullName: 192.168.1.6
+2026-12-11 20:32:17,124 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop\results_spike\dashboard'
+2026-12-11 20:32:17,130 INFO o.a.j.s.FileServer: Default base='D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop'
+2026-12-11 20:32:17,132 INFO o.a.j.s.FileServer: Set new base='D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop'
+2026-12-11 20:32:17,694 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-11 20:32:17,766 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-11 20:32:17,772 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-11 20:32:17,778 INFO o.a.j.s.SaveService: Loading file: spike_test.jmx
+2026-12-11 20:32:17,940 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-11 20:32:17,940 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-11 20:32:17,940 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-11 20:32:17,940 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-11 20:32:17,940 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-11 20:32:17,940 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-11 20:32:18,026 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-11 20:32:18,047 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-12-11 20:32:18,047 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: results_spike\spike.jtl
+2026-12-11 20:32:18,047 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: D:\JMeter\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\reportgenerator.properties
+2026-12-11 20:32:18,049 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-12-11 20:32:18,054 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-12-11 20:32:18,059 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-12-11 20:32:18,060 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-12-11 20:32:18,060 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-12-11 20:32:18,060 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-12-11 20:32:18,060 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-12-11 20:32:18,060 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-12-11 20:32:18,061 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-12-11 20:32:18,061 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-12-11 20:32:18,066 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 20:32:18,066 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 20:32:18,067 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 20:32:18,067 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 20:32:18,067 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 20:32:18,067 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 20:32:18,068 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 20:32:18,068 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 20:32:18,068 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 20:32:18,068 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 20:32:18,073 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-11 20:32:18,073 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-12-11 20:32:18,073 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-12-11 20:32:18,075 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-11 20:32:18,076 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-12-11 20:32:18,076 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-12-11 20:32:18,105 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-11 20:32:18,108 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-11 20:32:18,108 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-11 20:32:18,118 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-11 20:32:18,118 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-11 20:32:18,259 INFO o.a.j.JMeter: Running test (1796995938259)
+2026-12-11 20:32:18,283 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : 1. Base Load (50 Threads - 240s)
+2026-12-11 20:32:18,284 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group 1. Base Load (50 Threads - 240s).
+2026-12-11 20:32:18,284 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-11 20:32:18,284 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=50 ramp-up=10 delayedStart=false
+2026-12-11 20:32:18,390 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-11 20:32:18,391 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 2 : 2. Spike Surge (450 Threads - Peak at 500 VUs)
+2026-12-11 20:32:18,391 INFO o.a.j.e.StandardJMeterEngine: Starting 450 threads for group 2. Spike Surge (450 Threads - Peak at 500 VUs).
+2026-12-11 20:32:18,391 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-11 20:32:18,392 INFO o.a.j.t.ThreadGroup: Starting thread group... number=2 threads=450 ramp-up=30 delayedStart=false
+2026-12-11 20:32:18,671 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-1
+2026-12-11 20:32:18,687 INFO o.a.j.s.FileServer: Stored: users.csv
+2026-12-11 20:32:18,876 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-2
+2026-12-11 20:32:19,073 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-3
+2026-12-11 20:32:19,266 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-4
+2026-12-11 20:32:19,340 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = DESKTOP-33CEPSM
+2026-12-11 20:32:19,425 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-11 20:32:19,439 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-11 20:32:19,441 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-11 20:32:19,442 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-11 20:32:19,442 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-11 20:32:19,464 INFO o.a.j.t.ThreadGroup: Started thread group number 2
+2026-12-11 20:32:19,464 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-11 20:32:19,468 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-5
+2026-12-11 20:32:19,663 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-6
+2026-12-11 20:32:19,850 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-7
+2026-12-11 20:32:20,047 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-8
+2026-12-11 20:32:20,246 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-9
+2026-12-11 20:32:20,441 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-10
+2026-12-11 20:32:20,642 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-11
+2026-12-11 20:32:20,841 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-12
+2026-12-11 20:32:21,040 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-13
+2026-12-11 20:32:21,236 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-14
+2026-12-11 20:32:21,434 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-15
+2026-12-11 20:32:21,631 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-16
+2026-12-11 20:32:21,831 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-17
+2026-12-11 20:32:22,031 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-18
+2026-12-11 20:32:22,232 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-19
+2026-12-11 20:32:22,426 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-20
+2026-12-11 20:32:22,624 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-21
+2026-12-11 20:32:22,822 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-22
+2026-12-11 20:32:23,016 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-23
+2026-12-11 20:32:23,216 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-24
+2026-12-11 20:32:23,411 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-25
+2026-12-11 20:32:23,607 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-26
+2026-12-11 20:32:23,800 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-27
+2026-12-11 20:32:24,001 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-28
+2026-12-11 20:32:24,198 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-29
+2026-12-11 20:32:24,397 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-30
+2026-12-11 20:32:24,594 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-31
+2026-12-11 20:32:24,796 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-32
+2026-12-11 20:32:24,997 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-33
+2026-12-11 20:32:25,192 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-34
+2026-12-11 20:32:25,388 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-35
+2026-12-11 20:32:25,588 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-36
+2026-12-11 20:32:25,788 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-37
+2026-12-11 20:32:25,987 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-38
+2026-12-11 20:32:26,184 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-39
+2026-12-11 20:32:26,381 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-40
+2026-12-11 20:32:26,580 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-41
+2026-12-11 20:32:26,782 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-42
+2026-12-11 20:32:26,976 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-43
+2026-12-11 20:32:27,177 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-44
+2026-12-11 20:32:27,375 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-45
+2026-12-11 20:32:27,574 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-46
+2026-12-11 20:32:27,770 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-47
+2026-12-11 20:32:27,967 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-48
+2026-12-11 20:32:28,170 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-49
+2026-12-11 20:32:28,370 INFO o.a.j.t.JMeterThread: Thread started: 1. Base Load (50 Threads - 240s) 1-50
+2026-12-11 20:32:30,028 INFO o.a.j.r.Summariser: summary +   1004 in 00:00:12 =   85.4/s Avg:     9 Min:     2 Max:   174 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-11 20:33:00,076 INFO o.a.j.r.Summariser: summary +   4693 in 00:00:30 =  156.2/s Avg:    11 Min:     2 Max:    61 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-12-11 20:33:00,077 INFO o.a.j.r.Summariser: summary =   5697 in 00:00:42 =  136.2/s Avg:    11 Min:     2 Max:   174 Err:     0 (0.00%)
+2026-12-11 20:33:18,396 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-1
+2026-12-11 20:33:18,475 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-2
+2026-12-11 20:33:18,536 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-3
+2026-12-11 20:33:18,599 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-4
+2026-12-11 20:33:18,677 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-5
+2026-12-11 20:33:18,739 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-6
+2026-12-11 20:33:18,817 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-7
+2026-12-11 20:33:18,883 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-8
+2026-12-11 20:33:18,940 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-9
+2026-12-11 20:33:19,003 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-10
+2026-12-11 20:33:19,067 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-11
+2026-12-11 20:33:19,138 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-12
+2026-12-11 20:33:19,216 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-13
+2026-12-11 20:33:19,284 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-14
+2026-12-11 20:33:19,353 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-15
+2026-12-11 20:33:19,415 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-16
+2026-12-11 20:33:19,492 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-17
+2026-12-11 20:33:19,554 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-18
+2026-12-11 20:33:19,617 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-19
+2026-12-11 20:33:19,680 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-20
+2026-12-11 20:33:19,742 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-21
+2026-12-11 20:33:19,803 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-22
+2026-12-11 20:33:19,880 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-23
+2026-12-11 20:33:19,942 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-24
+2026-12-11 20:33:20,021 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-25
+2026-12-11 20:33:20,082 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-26
+2026-12-11 20:33:20,144 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-27
+2026-12-11 20:33:20,206 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-28
+2026-12-11 20:33:20,283 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-29
+2026-12-11 20:33:20,360 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-30
+2026-12-11 20:33:20,424 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-31
+2026-12-11 20:33:20,485 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-32
+2026-12-11 20:33:20,553 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-33
+2026-12-11 20:33:20,615 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-34
+2026-12-11 20:33:20,677 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-35
+2026-12-11 20:33:20,753 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-36
+2026-12-11 20:33:20,822 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-37
+2026-12-11 20:33:20,899 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-38
+2026-12-11 20:33:20,962 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-39
+2026-12-11 20:33:21,024 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-40
+2026-12-11 20:33:21,085 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-41
+2026-12-11 20:33:21,145 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-42
+2026-12-11 20:33:21,220 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-43
+2026-12-11 20:33:21,282 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-44
+2026-12-11 20:33:21,347 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-45
+2026-12-11 20:33:21,437 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-46
+2026-12-11 20:33:21,498 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-47
+2026-12-11 20:33:21,559 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-48
+2026-12-11 20:33:21,622 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-49
+2026-12-11 20:33:21,684 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-50
+2026-12-11 20:33:21,762 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-51
+2026-12-11 20:33:21,823 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-52
+2026-12-11 20:33:21,885 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-53
+2026-12-11 20:33:21,959 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-54
+2026-12-11 20:33:22,041 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-55
+2026-12-11 20:33:22,098 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-56
+2026-12-11 20:33:22,165 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-57
+2026-12-11 20:33:22,233 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-58
+2026-12-11 20:33:22,295 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-59
+2026-12-11 20:33:22,363 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-60
+2026-12-11 20:33:22,421 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-61
+2026-12-11 20:33:22,501 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-62
+2026-12-11 20:33:22,552 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-63
+2026-12-11 20:33:22,630 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-64
+2026-12-11 20:33:22,712 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-65
+2026-12-11 20:33:22,777 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-66
+2026-12-11 20:33:22,846 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-67
+2026-12-11 20:33:22,904 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-68
+2026-12-11 20:33:22,969 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-69
+2026-12-11 20:33:23,025 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-70
+2026-12-11 20:33:23,090 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-71
+2026-12-11 20:33:23,162 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-72
+2026-12-11 20:33:23,225 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-73
+2026-12-11 20:33:23,288 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-74
+2026-12-11 20:33:23,367 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-75
+2026-12-11 20:33:23,443 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-76
+2026-12-11 20:33:23,507 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-77
+2026-12-11 20:33:23,568 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-78
+2026-12-11 20:33:23,623 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-79
+2026-12-11 20:33:23,697 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-80
+2026-12-11 20:33:23,775 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-81
+2026-12-11 20:33:23,838 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-82
+2026-12-11 20:33:23,902 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-83
+2026-12-11 20:33:23,964 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-84
+2026-12-11 20:33:24,041 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-85
+2026-12-11 20:33:24,105 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-86
+2026-12-11 20:33:24,163 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-87
+2026-12-11 20:33:24,240 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-88
+2026-12-11 20:33:24,305 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-89
+2026-12-11 20:33:24,373 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-90
+2026-12-11 20:33:24,436 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-91
+2026-12-11 20:33:24,513 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-92
+2026-12-11 20:33:24,580 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-93
+2026-12-11 20:33:24,643 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-94
+2026-12-11 20:33:24,708 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-95
+2026-12-11 20:33:24,781 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-96
+2026-12-11 20:33:24,845 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-97
+2026-12-11 20:33:24,903 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-98
+2026-12-11 20:33:24,963 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-99
+2026-12-11 20:33:25,043 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-100
+2026-12-11 20:33:25,104 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-101
+2026-12-11 20:33:25,165 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-102
+2026-12-11 20:33:25,244 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-103
+2026-12-11 20:33:25,320 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-104
+2026-12-11 20:33:25,386 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-105
+2026-12-11 20:33:25,448 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-106
+2026-12-11 20:33:25,511 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-107
+2026-12-11 20:33:25,574 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-108
+2026-12-11 20:33:25,640 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-109
+2026-12-11 20:33:25,699 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-110
+2026-12-11 20:33:25,775 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-111
+2026-12-11 20:33:25,853 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-112
+2026-12-11 20:33:25,914 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-113
+2026-12-11 20:33:25,991 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-114
+2026-12-11 20:33:26,039 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-115
+2026-12-11 20:33:26,109 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-116
+2026-12-11 20:33:26,170 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-117
+2026-12-11 20:33:26,235 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-118
+2026-12-11 20:33:26,313 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-119
+2026-12-11 20:33:26,378 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-120
+2026-12-11 20:33:26,440 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-121
+2026-12-11 20:33:26,505 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-122
+2026-12-11 20:33:26,570 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-123
+2026-12-11 20:33:26,637 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-124
+2026-12-11 20:33:26,715 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-125
+2026-12-11 20:33:26,778 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-126
+2026-12-11 20:33:26,840 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-127
+2026-12-11 20:33:26,904 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-128
+2026-12-11 20:33:26,971 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-129
+2026-12-11 20:33:27,048 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-130
+2026-12-11 20:33:27,110 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-131
+2026-12-11 20:33:27,175 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-132
+2026-12-11 20:33:27,241 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-133
+2026-12-11 20:33:27,306 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-134
+2026-12-11 20:33:27,373 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-135
+2026-12-11 20:33:27,438 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-136
+2026-12-11 20:33:27,504 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-137
+2026-12-11 20:33:27,587 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-138
+2026-12-11 20:33:27,653 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-139
+2026-12-11 20:33:27,718 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-140
+2026-12-11 20:33:27,782 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-141
+2026-12-11 20:33:27,844 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-142
+2026-12-11 20:33:27,920 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-143
+2026-12-11 20:33:27,986 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-144
+2026-12-11 20:33:28,052 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-145
+2026-12-11 20:33:28,116 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-146
+2026-12-11 20:33:28,181 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-147
+2026-12-11 20:33:28,246 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-148
+2026-12-11 20:33:28,313 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-149
+2026-12-11 20:33:28,379 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-150
+2026-12-11 20:33:28,444 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-151
+2026-12-11 20:33:28,510 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-152
+2026-12-11 20:33:28,591 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-153
+2026-12-11 20:33:28,657 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-154
+2026-12-11 20:33:28,724 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-155
+2026-12-11 20:33:28,788 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-156
+2026-12-11 20:33:28,858 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-157
+2026-12-11 20:33:28,932 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-158
+2026-12-11 20:33:28,994 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-159
+2026-12-11 20:33:29,056 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-160
+2026-12-11 20:33:29,141 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-161
+2026-12-11 20:33:29,202 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-162
+2026-12-11 20:33:29,259 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-163
+2026-12-11 20:33:29,337 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-164
+2026-12-11 20:33:29,404 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-165
+2026-12-11 20:33:29,462 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-166
+2026-12-11 20:33:29,534 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-167
+2026-12-11 20:33:29,607 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-168
+2026-12-11 20:33:29,661 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-169
+2026-12-11 20:33:29,725 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-170
+2026-12-11 20:33:29,790 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-171
+2026-12-11 20:33:29,864 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-172
+2026-12-11 20:33:29,925 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-173
+2026-12-11 20:33:29,987 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-174
+2026-12-11 20:33:30,002 INFO o.a.j.r.Summariser: summary +   7184 in 00:00:30 =  240.1/s Avg:    37 Min:     1 Max:   295 Err:     0 (0.00%) Active: 224 Started: 224 Finished: 0
+2026-12-11 20:33:30,003 INFO o.a.j.r.Summariser: summary =  12881 in 00:01:12 =  179.5/s Avg:    25 Min:     1 Max:   295 Err:     0 (0.00%)
+2026-12-11 20:33:30,080 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-175
+2026-12-11 20:33:30,144 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-176
+2026-12-11 20:33:30,211 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-177
+2026-12-11 20:33:30,271 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-178
+2026-12-11 20:33:30,332 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-179
+2026-12-11 20:33:30,390 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-180
+2026-12-11 20:33:30,468 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-181
+2026-12-11 20:33:30,531 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-182
+2026-12-11 20:33:30,609 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-183
+2026-12-11 20:33:30,666 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-184
+2026-12-11 20:33:30,727 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-185
+2026-12-11 20:33:30,806 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-186
+2026-12-11 20:33:30,883 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-187
+2026-12-11 20:33:30,938 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-188
+2026-12-11 20:33:31,004 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-189
+2026-12-11 20:33:31,079 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-190
+2026-12-11 20:33:31,146 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-191
+2026-12-11 20:33:31,195 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-192
+2026-12-11 20:33:31,273 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-193
+2026-12-11 20:33:31,350 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-194
+2026-12-11 20:33:31,411 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-195
+2026-12-11 20:33:31,472 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-196
+2026-12-11 20:33:31,534 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-197
+2026-12-11 20:33:31,611 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-198
+2026-12-11 20:33:31,675 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-199
+2026-12-11 20:33:31,732 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-200
+2026-12-11 20:33:31,815 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-201
+2026-12-11 20:33:31,893 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-202
+2026-12-11 20:33:31,950 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-203
+2026-12-11 20:33:32,011 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-204
+2026-12-11 20:33:32,074 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-205
+2026-12-11 20:33:32,143 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-206
+2026-12-11 20:33:32,197 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-207
+2026-12-11 20:33:32,274 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-208
+2026-12-11 20:33:32,349 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-209
+2026-12-11 20:33:32,412 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-210
+2026-12-11 20:33:32,478 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-211
+2026-12-11 20:33:32,548 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-212
+2026-12-11 20:33:32,603 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-213
+2026-12-11 20:33:32,678 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-214
+2026-12-11 20:33:32,739 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-215
+2026-12-11 20:33:32,817 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-216
+2026-12-11 20:33:32,892 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-217
+2026-12-11 20:33:32,949 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-218
+2026-12-11 20:33:33,013 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-219
+2026-12-11 20:33:33,088 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-220
+2026-12-11 20:33:33,149 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-221
+2026-12-11 20:33:33,212 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-222
+2026-12-11 20:33:33,285 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-223
+2026-12-11 20:33:33,344 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-224
+2026-12-11 20:33:33,419 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-225
+2026-12-11 20:33:33,483 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-226
+2026-12-11 20:33:33,542 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-227
+2026-12-11 20:33:33,604 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-228
+2026-12-11 20:33:33,684 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-229
+2026-12-11 20:33:33,762 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-230
+2026-12-11 20:33:33,842 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-231
+2026-12-11 20:33:33,902 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-232
+2026-12-11 20:33:33,957 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-233
+2026-12-11 20:33:34,041 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-234
+2026-12-11 20:33:34,085 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-235
+2026-12-11 20:33:34,161 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-236
+2026-12-11 20:33:34,230 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-237
+2026-12-11 20:33:34,299 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-238
+2026-12-11 20:33:34,357 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-239
+2026-12-11 20:33:34,419 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-240
+2026-12-11 20:33:34,481 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-241
+2026-12-11 20:33:34,559 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-242
+2026-12-11 20:33:34,622 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-243
+2026-12-11 20:33:34,700 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-244
+2026-12-11 20:33:34,768 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-245
+2026-12-11 20:33:34,829 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-246
+2026-12-11 20:33:34,892 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-247
+2026-12-11 20:33:34,965 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-248
+2026-12-11 20:33:35,031 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-249
+2026-12-11 20:33:35,096 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-250
+2026-12-11 20:33:35,175 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-251
+2026-12-11 20:33:35,226 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-252
+2026-12-11 20:33:35,288 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-253
+2026-12-11 20:33:35,365 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-254
+2026-12-11 20:33:35,427 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-255
+2026-12-11 20:33:35,489 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-256
+2026-12-11 20:33:35,554 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-257
+2026-12-11 20:33:35,625 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-258
+2026-12-11 20:33:35,700 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-259
+2026-12-11 20:33:35,766 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-260
+2026-12-11 20:33:35,828 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-261
+2026-12-11 20:33:35,913 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-262
+2026-12-11 20:33:35,967 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-263
+2026-12-11 20:33:36,035 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-264
+2026-12-11 20:33:36,090 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-265
+2026-12-11 20:33:36,169 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-266
+2026-12-11 20:33:36,230 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-267
+2026-12-11 20:33:36,285 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-268
+2026-12-11 20:33:36,366 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-269
+2026-12-11 20:33:36,443 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-270
+2026-12-11 20:33:36,496 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-271
+2026-12-11 20:33:36,567 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-272
+2026-12-11 20:33:36,628 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-273
+2026-12-11 20:33:36,692 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-274
+2026-12-11 20:33:36,767 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-275
+2026-12-11 20:33:36,824 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-276
+2026-12-11 20:33:36,902 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-277
+2026-12-11 20:33:36,960 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-278
+2026-12-11 20:33:37,022 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-279
+2026-12-11 20:33:37,116 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-280
+2026-12-11 20:33:37,174 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-281
+2026-12-11 20:33:37,233 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-282
+2026-12-11 20:33:37,309 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-283
+2026-12-11 20:33:37,371 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-284
+2026-12-11 20:33:37,436 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-285
+2026-12-11 20:33:37,516 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-286
+2026-12-11 20:33:37,580 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-287
+2026-12-11 20:33:37,635 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-288
+2026-12-11 20:33:37,702 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-289
+2026-12-11 20:33:37,779 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-290
+2026-12-11 20:33:37,837 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-291
+2026-12-11 20:33:37,898 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-292
+2026-12-11 20:33:37,975 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-293
+2026-12-11 20:33:38,037 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-294
+2026-12-11 20:33:38,110 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-295
+2026-12-11 20:33:38,170 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-296
+2026-12-11 20:33:38,253 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-297
+2026-12-11 20:33:38,296 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-298
+2026-12-11 20:33:38,380 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-299
+2026-12-11 20:33:38,447 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-300
+2026-12-11 20:33:38,499 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-301
+2026-12-11 20:33:38,578 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-302
+2026-12-11 20:33:38,638 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-303
+2026-12-11 20:33:38,713 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-304
+2026-12-11 20:33:38,778 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-305
+2026-12-11 20:33:38,861 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-306
+2026-12-11 20:33:38,913 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-307
+2026-12-11 20:33:38,978 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-308
+2026-12-11 20:33:39,046 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-309
+2026-12-11 20:33:39,103 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-310
+2026-12-11 20:33:39,194 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-311
+2026-12-11 20:33:39,260 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-312
+2026-12-11 20:33:39,317 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-313
+2026-12-11 20:33:39,383 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-314
+2026-12-11 20:33:39,451 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-315
+2026-12-11 20:33:39,527 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-316
+2026-12-11 20:33:39,585 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-317
+2026-12-11 20:33:39,648 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-318
+2026-12-11 20:33:39,710 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-319
+2026-12-11 20:33:39,787 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-320
+2026-12-11 20:33:39,849 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-321
+2026-12-11 20:33:39,909 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-322
+2026-12-11 20:33:39,972 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-323
+2026-12-11 20:33:40,060 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-324
+2026-12-11 20:33:40,133 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-325
+2026-12-11 20:33:40,189 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-326
+2026-12-11 20:33:40,257 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-327
+2026-12-11 20:33:40,330 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-328
+2026-12-11 20:33:40,382 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-329
+2026-12-11 20:33:40,445 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-330
+2026-12-11 20:33:40,522 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-331
+2026-12-11 20:33:40,586 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-332
+2026-12-11 20:33:40,653 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-333
+2026-12-11 20:33:40,730 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-334
+2026-12-11 20:33:40,797 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-335
+2026-12-11 20:33:40,870 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-336
+2026-12-11 20:33:40,946 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-337
+2026-12-11 20:33:40,998 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-338
+2026-12-11 20:33:41,050 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-339
+2026-12-11 20:33:41,143 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-340
+2026-12-11 20:33:41,204 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-341
+2026-12-11 20:33:41,274 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-342
+2026-12-11 20:33:41,317 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-343
+2026-12-11 20:33:41,413 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-344
+2026-12-11 20:33:41,489 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-345
+2026-12-11 20:33:41,545 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-346
+2026-12-11 20:33:41,622 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-347
+2026-12-11 20:33:41,712 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-348
+2026-12-11 20:33:41,752 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-349
+2026-12-11 20:33:41,812 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-350
+2026-12-11 20:33:41,891 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-351
+2026-12-11 20:33:41,959 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-352
+2026-12-11 20:33:42,020 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-353
+2026-12-11 20:33:42,063 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-354
+2026-12-11 20:33:42,119 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-355
+2026-12-11 20:33:42,228 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-356
+2026-12-11 20:33:42,310 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-357
+2026-12-11 20:33:42,370 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-358
+2026-12-11 20:33:42,425 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-359
+2026-12-11 20:33:42,510 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-360
+2026-12-11 20:33:42,568 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-361
+2026-12-11 20:33:42,628 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-362
+2026-12-11 20:33:42,680 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-363
+2026-12-11 20:33:42,742 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-364
+2026-12-11 20:33:42,805 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-365
+2026-12-11 20:33:42,867 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-366
+2026-12-11 20:33:42,934 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-367
+2026-12-11 20:33:43,007 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-368
+2026-12-11 20:33:43,093 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-369
+2026-12-11 20:33:43,238 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-370
+2026-12-11 20:33:43,300 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-371
+2026-12-11 20:33:43,363 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-372
+2026-12-11 20:33:43,421 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-373
+2026-12-11 20:33:43,474 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-374
+2026-12-11 20:33:43,518 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-375
+2026-12-11 20:33:43,535 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-376
+2026-12-11 20:33:43,613 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-377
+2026-12-11 20:33:43,677 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-378
+2026-12-11 20:33:43,743 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-379
+2026-12-11 20:33:43,805 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-380
+2026-12-11 20:33:43,874 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-381
+2026-12-11 20:33:44,093 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-382
+2026-12-11 20:33:44,142 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-383
+2026-12-11 20:33:44,183 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-384
+2026-12-11 20:33:44,241 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-385
+2026-12-11 20:33:44,301 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-386
+2026-12-11 20:33:44,437 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-387
+2026-12-11 20:33:44,441 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-388
+2026-12-11 20:33:44,445 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-389
+2026-12-11 20:33:44,471 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-390
+2026-12-11 20:33:44,546 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-391
+2026-12-11 20:33:44,609 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-392
+2026-12-11 20:33:44,671 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-393
+2026-12-11 20:33:44,734 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-394
+2026-12-11 20:33:44,926 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-395
+2026-12-11 20:33:44,997 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-396
+2026-12-11 20:33:45,051 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-397
+2026-12-11 20:33:45,287 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-398
+2026-12-11 20:33:45,288 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-399
+2026-12-11 20:33:45,288 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-400
+2026-12-11 20:33:45,316 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-401
+2026-12-11 20:33:45,364 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-402
+2026-12-11 20:33:45,401 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-403
+2026-12-11 20:33:45,421 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-404
+2026-12-11 20:33:45,474 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-405
+2026-12-11 20:33:45,536 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-406
+2026-12-11 20:33:45,613 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-407
+2026-12-11 20:33:45,678 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-408
+2026-12-11 20:33:45,739 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-409
+2026-12-11 20:33:45,840 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-410
+2026-12-11 20:33:45,883 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-411
+2026-12-11 20:33:46,051 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-412
+2026-12-11 20:33:46,116 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-413
+2026-12-11 20:33:46,178 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-414
+2026-12-11 20:33:46,230 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-415
+2026-12-11 20:33:46,294 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-416
+2026-12-11 20:33:46,329 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-417
+2026-12-11 20:33:46,363 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-418
+2026-12-11 20:33:46,414 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-419
+2026-12-11 20:33:46,477 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-420
+2026-12-11 20:33:46,556 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-421
+2026-12-11 20:33:46,620 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-422
+2026-12-11 20:33:46,681 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-423
+2026-12-11 20:33:46,837 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-424
+2026-12-11 20:33:46,854 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-425
+2026-12-11 20:33:46,937 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-426
+2026-12-11 20:33:47,040 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-427
+2026-12-11 20:33:47,102 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-428
+2026-12-11 20:33:47,157 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-429
+2026-12-11 20:33:47,214 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-430
+2026-12-11 20:33:47,277 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-431
+2026-12-11 20:33:47,302 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-432
+2026-12-11 20:33:47,361 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-433
+2026-12-11 20:33:47,424 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-434
+2026-12-11 20:33:47,486 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-435
+2026-12-11 20:33:47,549 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-436
+2026-12-11 20:33:47,613 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-437
+2026-12-11 20:33:47,737 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-438
+2026-12-11 20:33:47,788 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-439
+2026-12-11 20:33:47,849 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-440
+2026-12-11 20:33:47,978 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-441
+2026-12-11 20:33:48,038 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-442
+2026-12-11 20:33:48,099 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-443
+2026-12-11 20:33:48,172 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-444
+2026-12-11 20:33:48,225 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-445
+2026-12-11 20:33:48,265 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-446
+2026-12-11 20:33:48,299 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-447
+2026-12-11 20:33:48,349 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-448
+2026-12-11 20:33:48,412 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-449
+2026-12-11 20:33:48,503 INFO o.a.j.t.JMeterThread: Thread started: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-450
+2026-12-11 20:34:00,294 INFO o.a.j.r.Summariser: summary +  16066 in 00:00:30 =  530.4/s Avg:   410 Min:     4 Max:   810 Err:  9985 (62.15%) Active: 500 Started: 500 Finished: 0
+2026-12-11 20:34:00,295 INFO o.a.j.r.Summariser: summary =  28947 in 00:01:42 =  283.7/s Avg:   239 Min:     1 Max:   810 Err:  9985 (34.49%)
+2026-12-11 20:34:30,117 INFO o.a.j.r.Summariser: summary +  21604 in 00:00:30 =  724.4/s Avg:   343 Min:     2 Max:   793 Err: 21163 (97.96%) Active: 500 Started: 500 Finished: 0
+2026-12-11 20:34:30,117 INFO o.a.j.r.Summariser: summary =  50551 in 00:02:12 =  383.4/s Avg:   283 Min:     1 Max:   810 Err: 31148 (61.62%)
+2026-12-11 20:35:00,034 INFO o.a.j.r.Summariser: summary +  20666 in 00:00:30 =  690.8/s Avg:   387 Min:     2 Max:   816 Err: 17194 (83.20%) Active: 500 Started: 500 Finished: 0
+2026-12-11 20:35:00,035 INFO o.a.j.r.Summariser: summary =  71217 in 00:02:42 =  440.2/s Avg:   313 Min:     1 Max:   816 Err: 48342 (67.88%)
+2026-12-11 20:35:30,011 INFO o.a.j.r.Summariser: summary +  27551 in 00:00:30 =  919.1/s Avg:   200 Min:     1 Max:   870 Err: 21743 (78.92%) Active: 500 Started: 500 Finished: 0
+2026-12-11 20:35:30,011 INFO o.a.j.r.Summariser: summary =  98768 in 00:03:12 =  515.1/s Avg:   282 Min:     1 Max:   870 Err: 70085 (70.96%)
+2026-12-11 20:35:48,097 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-2
+2026-12-11 20:35:48,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-48
+2026-12-11 20:35:48,549 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-119
+2026-12-11 20:35:48,594 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-14
+2026-12-11 20:35:48,594 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-14
+2026-12-11 20:35:48,600 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-73
+2026-12-11 20:35:48,600 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-73
+2026-12-11 20:35:48,600 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-131
+2026-12-11 20:35:48,600 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-82
+2026-12-11 20:35:48,605 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-82
+2026-12-11 20:35:48,600 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-190
+2026-12-11 20:35:48,605 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-150
+2026-12-11 20:35:48,605 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-134
+2026-12-11 20:35:48,605 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-194
+2026-12-11 20:35:48,609 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-203
+2026-12-11 20:35:48,609 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-193
+2026-12-11 20:35:48,609 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-130
+2026-12-11 20:35:48,609 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-196
+2026-12-11 20:35:48,609 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-165
+2026-12-11 20:35:48,609 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-157
+2026-12-11 20:35:48,609 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-181
+2026-12-11 20:35:48,611 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-188
+2026-12-11 20:35:48,611 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-133
+2026-12-11 20:35:48,611 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-126
+2026-12-11 20:35:48,611 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-121
+2026-12-11 20:35:48,611 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-195
+2026-12-11 20:35:48,611 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-177
+2026-12-11 20:35:48,611 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-166
+2026-12-11 20:35:48,611 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-148
+2026-12-11 20:35:48,611 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-179
+2026-12-11 20:35:48,615 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-163
+2026-12-11 20:35:48,615 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-149
+2026-12-11 20:35:48,616 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-198
+2026-12-11 20:35:48,616 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-115
+2026-12-11 20:35:48,616 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-151
+2026-12-11 20:35:48,616 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-167
+2026-12-11 20:35:48,618 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-183
+2026-12-11 20:35:48,618 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-154
+2026-12-11 20:35:48,618 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-116
+2026-12-11 20:35:48,618 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-129
+2026-12-11 20:35:48,618 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-162
+2026-12-11 20:35:48,618 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-142
+2026-12-11 20:35:48,618 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-170
+2026-12-11 20:35:48,618 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-159
+2026-12-11 20:35:48,621 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-192
+2026-12-11 20:35:48,623 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-86
+2026-12-11 20:35:48,623 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-86
+2026-12-11 20:35:48,623 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-103
+2026-12-11 20:35:48,623 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-71
+2026-12-11 20:35:48,623 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-103
+2026-12-11 20:35:48,623 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-71
+2026-12-11 20:35:48,624 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-102
+2026-12-11 20:35:48,624 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-102
+2026-12-11 20:35:48,624 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-68
+2026-12-11 20:35:48,624 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-68
+2026-12-11 20:35:48,625 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-180
+2026-12-11 20:35:48,625 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-164
+2026-12-11 20:35:48,625 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-36
+2026-12-11 20:35:48,625 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-36
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-85
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-85
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-93
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-24
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-24
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-49
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-93
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-49
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-67
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-26
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-197
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-26
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-100
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-74
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-67
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-74
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-144
+2026-12-11 20:35:48,626 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-100
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-33
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-83
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-33
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-99
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-83
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-10
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-81
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-99
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-10
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-7
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-145
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-66
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-34
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-96
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-8
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-3
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-53
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-135
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-21
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-34
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-60
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-94
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-81
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-94
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-1
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-46
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-37
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-35
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-79
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-35
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-1
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-79
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-9
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-60
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-23
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-53
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-77
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-28
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-69
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-23
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-77
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-32
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-32
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-28
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-96
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-21
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-8
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-31
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-3
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-112
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-39
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-87
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-7
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-128
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-87
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-66
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-112
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-15
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-11
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-31
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-9
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-37
+2026-12-11 20:35:48,627 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-46
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-204
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-11
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-174
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-15
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-70
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-63
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-39
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-70
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-186
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-123
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-207
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-69
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-56
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-44
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-56
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-143
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-138
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-44
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-168
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-63
+2026-12-11 20:35:48,628 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-107
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-156
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-218
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-107
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-104
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-202
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-104
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-185
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-59
+2026-12-11 20:35:48,629 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-59
+2026-12-11 20:35:48,630 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-45
+2026-12-11 20:35:48,630 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-45
+2026-12-11 20:35:48,630 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-140
+2026-12-11 20:35:48,630 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-127
+2026-12-11 20:35:48,630 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-175
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-89
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-89
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-57
+2026-12-11 20:35:48,630 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-90
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-57
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-30
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-108
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-41
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-30
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-191
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-41
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-108
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-106
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-90
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-105
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-75
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-105
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-42
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-153
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-106
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-42
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-201
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-78
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-189
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-75
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-124
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-206
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-78
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-47
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-62
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-220
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-47
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-136
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-84
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-125
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-62
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-84
+2026-12-11 20:35:48,631 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-122
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-110
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-110
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-139
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-25
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-173
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-88
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-16
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-25
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-88
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-16
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-27
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-172
+2026-12-11 20:35:48,632 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-27
+2026-12-11 20:35:48,633 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-208
+2026-12-11 20:35:48,633 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-169
+2026-12-11 20:35:48,633 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-200
+2026-12-11 20:35:48,633 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-222
+2026-12-11 20:35:48,633 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-95
+2026-12-11 20:35:48,633 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-95
+2026-12-11 20:35:48,633 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-213
+2026-12-11 20:35:48,633 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-29
+2026-12-11 20:35:48,633 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-61
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-146
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-29
+2026-12-11 20:35:48,633 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-109
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-91
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-17
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-109
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-171
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-12
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-217
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-132
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-160
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-141
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-210
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-17
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-61
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-18
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-117
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-137
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-152
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-12
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-91
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-54
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-211
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-199
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-43
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-18
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-43
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-182
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-20
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-219
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-20
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-184
+2026-12-11 20:35:48,634 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-54
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-111
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-178
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-111
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-55
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-176
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-22
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-155
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-40
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-22
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-158
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-55
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-40
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-114
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-76
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-50
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-4
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-120
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-76
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-50
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-4
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-147
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-113
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-212
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-113
+2026-12-11 20:35:48,635 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-52
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-187
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-52
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-101
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-101
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-65
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-92
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-5
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-65
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-92
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-5
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-64
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-118
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-64
+2026-12-11 20:35:48,636 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-98
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-98
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-58
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-80
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-58
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-13
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-51
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-80
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-51
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-13
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-97
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-19
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-6
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-97
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-6
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-72
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-214
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-19
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-38
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-72
+2026-12-11 20:35:48,637 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-38
+2026-12-11 20:35:48,665 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-161
+2026-12-11 20:35:49,023 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-205
+2026-12-11 20:35:49,023 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-205
+2026-12-11 20:35:49,045 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-209
+2026-12-11 20:35:49,045 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-401
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-242
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-209
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-274
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-242
+2026-12-11 20:35:49,045 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-294
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-324
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-274
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-310
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-294
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-327
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-389
+2026-12-11 20:35:49,046 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-384
+2026-12-11 20:35:49,047 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-341
+2026-12-11 20:35:49,047 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-215
+2026-12-11 20:35:49,047 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-357
+2026-12-11 20:35:49,047 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-215
+2026-12-11 20:35:49,047 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-359
+2026-12-11 20:35:49,047 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-244
+2026-12-11 20:35:49,047 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-313
+2026-12-11 20:35:49,047 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-295
+2026-12-11 20:35:49,048 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-244
+2026-12-11 20:35:49,048 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-295
+2026-12-11 20:35:49,048 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-387
+2026-12-11 20:35:49,049 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-237
+2026-12-11 20:35:49,049 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-237
+2026-12-11 20:35:49,049 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-365
+2026-12-11 20:35:49,049 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-318
+2026-12-11 20:35:49,049 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-234
+2026-12-11 20:35:49,049 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-234
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-304
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-338
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-322
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-230
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-230
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-229
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-229
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-374
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-262
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-321
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-256
+2026-12-11 20:35:49,052 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-256
+2026-12-11 20:35:49,051 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-262
+2026-12-11 20:35:49,052 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-366
+2026-12-11 20:35:49,052 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-388
+2026-12-11 20:35:49,052 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-292
+2026-12-11 20:35:49,052 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-292
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-380
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-287
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-257
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-257
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-287
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-243
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-243
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-311
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-353
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-342
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-272
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-272
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-260
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-371
+2026-12-11 20:35:49,054 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-224
+2026-12-11 20:35:49,053 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-260
+2026-12-11 20:35:49,054 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-305
+2026-12-11 20:35:49,054 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-224
+2026-12-11 20:35:49,054 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-275
+2026-12-11 20:35:49,054 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-245
+2026-12-11 20:35:49,054 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-277
+2026-12-11 20:35:49,054 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-275
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-245
+2026-12-11 20:35:49,054 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-407
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-277
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-375
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-403
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-276
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-276
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-373
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-337
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-226
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-226
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-263
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-263
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-293
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-293
+2026-12-11 20:35:49,055 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-279
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-343
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-279
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-241
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-241
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-238
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-238
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-386
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-385
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-378
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-271
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-301
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-271
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-331
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-306
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-259
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-325
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-355
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-240
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-369
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-240
+2026-12-11 20:35:49,056 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-259
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-300
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-339
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-333
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-307
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-278
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-300
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-323
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-367
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-278
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-370
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-246
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-246
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-264
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-288
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-227
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-227
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-288
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-264
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-356
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-326
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-231
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-231
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-320
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-236
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-236
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-258
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-258
+2026-12-11 20:35:49,057 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-329
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-340
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-228
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-250
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-281
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-405
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-352
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-291
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-216
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-362
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-368
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-284
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-250
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-284
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-228
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-349
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-290
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-328
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-309
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-392
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-402
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-336
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-233
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-351
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-233
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-361
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-408
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-216
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-267
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-281
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-267
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-319
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-346
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-289
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-332
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-282
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-289
+2026-12-11 20:35:49,058 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-291
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-269
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-286
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-221
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-283
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-280
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-397
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-283
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-265
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-255
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-347
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-345
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-303
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-252
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-248
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-314
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-252
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-316
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-382
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-350
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-299
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-296
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-363
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-297
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-296
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-364
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-394
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-270
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-399
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-247
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-266
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-393
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-383
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-379
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-409
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-360
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-232
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-285
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-235
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-377
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-235
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-290
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-285
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-223
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-404
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-232
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-317
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-247
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-270
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-254
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-395
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-299
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-251
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-348
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-398
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-334
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-297
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-406
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-381
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-396
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-298
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-253
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-376
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-354
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-253
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-248
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-265
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-239
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-344
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-330
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-280
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-286
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-335
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-269
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-282
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-312
+2026-12-11 20:35:49,059 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-268
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-221
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-239
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-255
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-298
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-249
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-391
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-251
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-273
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-308
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-372
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-273
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-358
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-254
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-266
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-400
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-261
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-223
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-302
+2026-12-11 20:35:49,060 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-315
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-261
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-249
+2026-12-11 20:35:49,061 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-268
+2026-12-11 20:35:49,063 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-225
+2026-12-11 20:35:49,063 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-225
+2026-12-11 20:35:49,295 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-390
+2026-12-11 20:35:49,369 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-450
+2026-12-11 20:35:49,408 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-423
+2026-12-11 20:35:49,408 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-443
+2026-12-11 20:35:49,408 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-423
+2026-12-11 20:35:49,408 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-447
+2026-12-11 20:35:49,408 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-432
+2026-12-11 20:35:49,408 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-417
+2026-12-11 20:35:49,408 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-417
+2026-12-11 20:35:49,408 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-421
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-421
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-420
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-420
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-448
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-430
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-430
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-419
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-419
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-445
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-412
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-412
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-411
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-411
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-429
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-429
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-416
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-416
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-439
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-434
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-435
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-433
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-436
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-422
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-422
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-431
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-431
+2026-12-11 20:35:49,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-418
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-446
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-426
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-449
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-438
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-414
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-418
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-444
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-442
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-410
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-424
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-428
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-410
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-427
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-415
+2026-12-11 20:35:49,412 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-414
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-428
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-427
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-415
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-441
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-424
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-437
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-413
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-426
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-413
+2026-12-11 20:35:49,413 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-440
+2026-12-11 20:35:49,434 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-425
+2026-12-11 20:35:49,434 INFO o.a.j.t.JMeterThread: Thread finished: 2. Spike Surge (450 Threads - Peak at 500 VUs) 2-425
+2026-12-11 20:36:00,019 INFO o.a.j.r.Summariser: summary +  20684 in 00:00:30 =  689.5/s Avg:   169 Min:     1 Max:  1206 Err: 14425 (69.74%) Active: 50 Started: 500 Finished: 450
+2026-12-11 20:36:00,020 INFO o.a.j.r.Summariser: summary = 119452 in 00:03:42 =  538.7/s Avg:   262 Min:     1 Max:  1206 Err: 84510 (70.75%)
+2026-12-11 20:36:18,047 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-8
+2026-12-11 20:36:18,079 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-39
+2026-12-11 20:36:18,079 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-43
+2026-12-11 20:36:18,079 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-5
+2026-12-11 20:36:18,079 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-13
+2026-12-11 20:36:18,079 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-31
+2026-12-11 20:36:18,079 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-21
+2026-12-11 20:36:18,079 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-32
+2026-12-11 20:36:18,080 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-29
+2026-12-11 20:36:18,091 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-45
+2026-12-11 20:36:18,091 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-16
+2026-12-11 20:36:18,091 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-18
+2026-12-11 20:36:18,091 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-6
+2026-12-11 20:36:18,091 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-37
+2026-12-11 20:36:18,091 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-19
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-1
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-25
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-33
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-30
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-24
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-27
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-35
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-46
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-44
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-23
+2026-12-11 20:36:18,096 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-49
+2026-12-11 20:36:18,114 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-22
+2026-12-11 20:36:18,114 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-40
+2026-12-11 20:36:18,114 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-34
+2026-12-11 20:36:18,163 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-50
+2026-12-11 20:36:18,163 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-26
+2026-12-11 20:36:18,164 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-28
+2026-12-11 20:36:18,163 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-47
+2026-12-11 20:36:18,180 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-20
+2026-12-11 20:36:18,180 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-2
+2026-12-11 20:36:18,212 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-48
+2026-12-11 20:36:18,216 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-9
+2026-12-11 20:36:18,229 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-3
+2026-12-11 20:36:18,229 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-10
+2026-12-11 20:36:18,229 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-4
+2026-12-11 20:36:18,246 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-7
+2026-12-11 20:36:18,282 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-36
+2026-12-11 20:36:18,299 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-41
+2026-12-11 20:36:18,299 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-42
+2026-12-11 20:36:18,299 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-17
+2026-12-11 20:36:18,299 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-15
+2026-12-11 20:36:18,316 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 1. Base Load (50 Threads - 240s) 1-12
+2026-12-11 20:36:18,316 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-38
+2026-12-11 20:36:18,316 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-14
+2026-12-11 20:36:18,316 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-12
+2026-12-11 20:36:18,340 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: 1. Base Load (50 Threads - 240s) 1-11
+2026-12-11 20:36:18,340 INFO o.a.j.t.JMeterThread: Thread finished: 1. Base Load (50 Threads - 240s) 1-11
+2026-12-11 20:36:18,341 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-11 20:36:18,341 INFO o.a.j.s.FileServer: Close: users.csv
+2026-12-11 20:36:18,342 INFO o.a.j.r.Summariser: summary +   2787 in 00:00:18 =  152.0/s Avg:    20 Min:     2 Max:    49 Err:  2772 (99.46%) Active: 0 Started: 500 Finished: 500
+2026-12-11 20:36:18,343 INFO o.a.j.r.Summariser: summary = 122239 in 00:04:00 =  509.2/s Avg:   257 Min:     1 Max:  1206 Err: 87282 (71.40%)
+2026-12-11 20:36:18,344 INFO o.a.j.JMeter: Generating Dashboard
+2026-12-11 20:36:18,344 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
+2026-12-11 20:36:18,406 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
+2026-12-11 20:36:22,721 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
+2026-12-11 20:36:22,721 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
+2026-12-11 20:36:22,721 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
+2026-12-11 20:36:22,721 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
+2026-12-11 20:36:22,739 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
+2026-12-11 20:36:22,749 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
+2026-12-11 20:36:22,749 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
+2026-12-11 20:36:22,749 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
+2026-12-11 20:36:24,722 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
+2026-12-11 20:36:24,727 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
+2026-12-11 20:36:24,727 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
+2026-12-11 20:36:24,727 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
+2026-12-11 20:36:26,849 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
+2026-12-11 20:36:26,849 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 855673 samples
+2026-12-11 20:36:26,849 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
+2026-12-11 20:36:26,849 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
+2026-12-11 20:36:26,849 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
+2026-12-11 20:36:26,849 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
+2026-12-11 20:36:26,849 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
+2026-12-11 20:36:26,849 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
+2026-12-11 20:36:26,859 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
+2026-12-11 20:36:26,859 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
+2026-12-11 20:36:26,859 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
+2026-12-11 20:36:26,859 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
+2026-12-11 20:36:26,859 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 1833585 samples
+2026-12-11 20:36:26,859 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 366717 samples
+2026-12-11 20:36:26,859 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 122239 samples
+2026-12-11 20:36:26,859 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 122239 samples produced in 8s 403 ms on channel 0
+2026-12-11 20:36:26,859 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
+2026-12-11 20:36:26,919 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
+2026-12-11 20:36:26,924 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
+2026-12-11 20:36:26,924 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
+2026-12-11 20:36:26,924 INFO o.a.j.r.d.JsonExporter: Checking output folder
+2026-12-11 20:36:26,924 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop\results_spike\dashboard\statistics.json
+2026-12-11 20:36:26,959 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
+2026-12-11 20:36:26,959 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop\results_spike\dashboard
+2026-12-11 20:36:27,162 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop\results_spike\dashboard, creating folder structure
+2026-12-11 20:36:27,162 INFO o.a.j.r.d.TemplateVisitor: Copying folder from 'D:\JMeter\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\report-template' to 'D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop\results_spike\dashboard', got message: D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop\results_spike\dashboard, found non empty folder with following content [D:\Study\Y\Testing\Seminar_V1\Performance-Testing-Seminar-Gr07\jmeter-eshop\results_spike\dashboard\statistics.json], will be ignored
+2026-12-11 20:36:27,776 INFO o.a.j.JMeter: Dashboard generated

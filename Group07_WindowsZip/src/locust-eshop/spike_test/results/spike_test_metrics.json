@@ -1,0 +1,64 @@
+{
+  "scenario": "spike",
+  "total": {
+    "requests": 12614,
+    "failures": 55,
+    "error_pct": 0.43602346599016967,
+    "p95_ms": 9869,
+    "p99_ms": 11463
+  },
+  "phases": {
+    "baseline": {
+      "requests": 1875,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 182,
+      "p99_ms": 407
+    },
+    "surge": {
+      "requests": 1698,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 5377,
+      "p99_ms": 6104
+    },
+    "peak": {
+      "requests": 5946,
+      "failures": 44,
+      "error_pct": 0.7399932727884292,
+      "p95_ms": 9993,
+      "p99_ms": 14586
+    },
+    "ramp_down": {
+      "requests": 1281,
+      "failures": 11,
+      "error_pct": 0.8587041373926619,
+      "p95_ms": 10730,
+      "p99_ms": 13959
+    },
+    "recovery": {
+      "requests": 1800,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 397,
+      "p99_ms": 806
+    },
+    "drain": {
+      "requests": 14,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 51,
+      "p99_ms": 51
+    }
+  },
+  "assessment": {
+    "status": "OBSERVATION",
+    "p95_limit_ms": 500.0,
+    "error_limit_pct": 1.0
+  },
+  "assessment_phase": "all",
+  "active_seconds": 300.625,
+  "drain_seconds": 0.0470000000022992,
+  "stress_events": [],
+  "phase_assignment": "request completion time; percentile histogram rounded to 1ms"
+}

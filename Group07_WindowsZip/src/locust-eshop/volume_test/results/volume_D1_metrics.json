@@ -1,0 +1,43 @@
+{
+  "scenario": "volume",
+  "total": {
+    "requests": 54400,
+    "failures": 0,
+    "error_pct": 0.0,
+    "p95_ms": 32,
+    "p99_ms": 53
+  },
+  "phases": {
+    "warmup": {
+      "requests": 5214,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 33,
+      "p99_ms": 59
+    },
+    "steady": {
+      "requests": 49152,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 32,
+      "p99_ms": 52
+    },
+    "drain": {
+      "requests": 34,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 14,
+      "p99_ms": 16
+    }
+  },
+  "assessment": {
+    "status": "PASS",
+    "p95_limit_ms": 500.0,
+    "error_limit_pct": 1.0
+  },
+  "assessment_phase": "steady",
+  "active_seconds": 300.26600000000053,
+  "drain_seconds": 0.030999999999039574,
+  "stress_events": [],
+  "phase_assignment": "request completion time; percentile histogram rounded to 1ms"
+}
