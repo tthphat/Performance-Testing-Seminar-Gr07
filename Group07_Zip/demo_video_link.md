@@ -13,8 +13,8 @@
 | Thành viên | Công cụ | Demo Link |
 | :--- | :---: | :--- |
 | **Trương Thành Phát** | k6 | [https://youtu.be/gHTq7LjLJao](https://youtu.be/gHTq7LjLJao) |
-| **Thái Thiên Phú** | JMeter | [https://youtu.be/-DFjuYtZvGs](https://youtu.be/-DFjuYtZvGs) |
-| **Lục Hoàng Tuấn** | Locust | [https://youtu.be/K2VuPEQWroA](https://youtu.be/K2VuPEQWroA) |
+| **Thái Thiên Phú** | JMeter | [https://youtu.be/0pfGkvzYpkA](https://youtu.be/0pfGkvzYpkA) |
+| **Lục Hoàng Tuấn** | Locust | [https://youtu.be/ziHnrRVLAko](https://youtu.be/ziHnrRVLAko) |
 
 ---
 
@@ -28,9 +28,9 @@
 2. **Thái Thiên Phú - Apache JMeter**:
    - Thiết lập Thread Group, cấu hình kịch bản JMX đa luồng, mô phỏng tải dồn dập và kiểm tra ngưỡng tải gãy đổ của hệ thống.
    - Ghi nhận và phân tích hiện tượng cạn kiệt cổng mạng (`TIME_WAIT`) và lỗi khóa cơ sở dữ liệu `SQLITE_BUSY`.
-   - Video link: [https://youtu.be/-DFjuYtZvGs](https://youtu.be/-DFjuYtZvGs)
+   - Video link: [https://youtu.be/0pfGkvzYpkA](https://youtu.be/0pfGkvzYpkA)
 
 3. **Lục Hoàng Tuấn - Locust**:
    - Triển khai kịch bản kiểm thử viết bằng mã nguồn Python, khởi chạy giao diện điều khiển Web UI theo thời gian thực.
    - Quan sát đồ thị phân phối độ trễ, kiểm chứng hành vi người dùng ảo với Think Time ngẫu nhiên.
-   - Video link: [https://youtu.be/K2VuPEQWroA](https://youtu.be/K2VuPEQWroA)
+   - Video link: [https://youtu.be/ziHnrRVLAko](https://youtu.be/ziHnrRVLAko)
