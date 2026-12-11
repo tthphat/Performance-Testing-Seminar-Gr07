@@ -40,3 +40,39 @@
 [59fa7fe] 2026-10-25 22:14 | 23120319 | feat(k6): add lib to generate HTML to provide UI for k6 result, and update SLO report
 [5c328fc] 2026-10-26 00:30 | 23120319 | feat(k6): add demo test script
 [8c8a5b8] 2026-10-26 00:31 | Truong Thanh Phat | Merge pull request #7 from tthphat/k6
+[a44084e] 2026-10-26 00:52 | 23120319 | chore: update git commit log
+[277e405] 2026-10-26 15:06 | 23120327 | update: ai-audit
+[084a9be] 2026-10-26 23:52 | 23120319 | chore: update AI audit report
+[ebecaa9] 2026-11-10 23:15 | 23120319 | feat(jmeter): add endurance test, gui screenshots and finalize guide
+[89c7b69] 2026-11-10 23:36 | 23120319 | feat(jmeter): add hardware monitor script with interactive html report
+[94436c2] 2026-11-11 00:18 | 23120319 | docs: integrate 3 core testing pillars and speaker notes into demo script
+[298ef15] 2026-11-11 01:22 | 23120319 | feat(jmeter): add endurance_leak_heavy.jmx to show memory leak, and update script
+[c4a85c3] 2026-12-10 17:04 | 23120319 | chore: update after lecturer'commment, and arrange files & folder
+[7b49502] 2026-12-10 17:06 | 23120319 | chore: update k6 guide
+[57a97d6] 2026-12-11 09:56 | Jinn-645 | feat(locust): add D0-D3 data seeder, users.csv, and remove legacy seed
+[d8810c5] 2026-12-11 09:56 | Jinn-645 | feat(locust): upgrade EShopUser core, measurement auto-report, and dependencies
+[f96e708] 2026-12-11 09:56 | Jinn-645 | refactor(locust): update smoke test and move to smoke_test folder
+[2fb306e] 2026-12-11 09:56 | Jinn-645 | refactor(locust): update baseline load test and move to baseline_load_test folder
+[b3645cc] 2026-12-11 09:56 | Jinn-645 | feat(locust): add volume sweep test scenario across D0-D3
+[46ed306] 2026-12-11 09:56 | Jinn-645 | refactor(locust): update spike test and move to spike_test folder
+[e2483bb] 2026-12-11 09:56 | Jinn-645 | feat(locust): add stress test scenario with breaking-point auto-stop
+[3726fac] 2026-12-11 09:56 | Jinn-645 | refactor(locust): update endurance test and move to endurance_test folder
+[444d8d6] 2026-12-11 09:56 | Jinn-645 | feat(locust): add realtime PID server monitor and per-scenario chart generator
+[127484d] 2026-12-11 09:56 | Jinn-645 | docs(locust): add smoke test results and CPU/RAM monitor log
+[7d7f292] 2026-12-11 09:56 | Jinn-645 | docs(locust): add baseline load test results, CPU/RAM log, and chart
+[1b654a8] 2026-12-11 09:56 | Jinn-645 | docs(locust): add spike test results, CPU/RAM log, and chart
+[8a534cd] 2026-12-11 09:56 | Jinn-645 | docs(locust): rewrite locust-guide.md for 6 scenarios and per-folder workflow
+[fd0ca94] 2026-12-11 18:56 | 23120319 | chore: add demo video link
+[ed048b5] 2026-12-11 19:04 | Jinn-645 | docs(locust): refresh smoke, baseline, and spike test results
+[e0670c5] 2026-12-11 19:04 | Jinn-645 | docs(locust): add volume sweep (D0-D3) test results and chart
+[e2eb557] 2026-12-11 19:04 | Jinn-645 | docs(locust): add stress test (D1 & D2) results and charts
+[6b20065] 2026-12-11 19:04 | Jinn-645 | docs(locust): add endurance test (30m) results and chart
+[e8e9e06] 2026-12-11 19:04 | Jinn-645 | feat(locust): add HAR raw and human-audited fixed scripts
+[a652f89] 2026-12-11 19:04 | Jinn-645 | docs(locust): update locust-guide.md for 10-step demo workflow
+[3b317d0] 2026-12-11 19:04 | Jinn-645 | feat(locust): add failure mode demo scripts and update chart/monitor helpers
+[716b2af] 2026-12-11 19:08 | Jinn-645 | docs: update Locust demo video link
+[3817df1] 2026-12-11 20:56 | 23120319 | add submit foldeR
+[e7a7190] 2026-12-11 20:58 | 23120319 | Merge branch 'main' of https://github.com/tthphat/Performance-Testing-Seminar-Gr07
+[4bb2336] 2026-12-11 21:13 | 23120327 | feat: update jemtter paln
+[fb329cb] 2026-12-11 21:19 | 23120327 | feat: update video
+[0853ebf] 2026-12-11 21:21 | 23120327 | update video 2
