@@ -1,7 +1,11 @@
 ﻿<#
 .SYNOPSIS
-  Giám sát CPU (% 1 nhân), RAM và cổng TCP TIME_WAIT cho EShop Backend (cổng 3000)
-  và tiến trình Locust (Python). Ghi log CSV mỗi giây, hiển thị realtime và in bảng tổng kết khi dừng (Ctrl + C).
+  PID-accurate resource monitor for EShop backend (`node server.js` on port 3000)
+  and Locust Python generator. Captures every 1s:
+    - node_cpu_core_pct (% of 1 CPU core; 100% = 1 core saturated)
+    - node_ram_private_mb & node_ram_ws_mb (MB)
+    - locust_cpu_core_pct & locust_ram_mb
+    - time_wait_count (TCP TIME_WAIT sockets on target port)
 #>
 param(
     [string]$OutCsv = "results\monitor_sut.csv",
@@ -24,12 +28,14 @@ function Get-BackendPid([int]$ListenPort) {
 
 $nodePid = Get-BackendPid -ListenPort $Port
 if (-not $nodePid) {
-    Write-Host "[ERROR] Khong tim thay tien trinh nao dang chay tai cong $Port. Hay bat 'node server.js' truoc." -ForegroundColor Red
+    Write-Error "No process listening on port $Port. Start `node server.js` first."
     exit 1
 }
 
 "timestamp,elapsed_s,node_pid,node_cpu_core_pct,node_ram_private_mb,node_ram_ws_mb,locust_cpu_core_pct,locust_ram_mb,time_wait_count" |
     Set-Content -Path $OutCsv -Encoding UTF8
+
+Write-Host "=== Monitoring EShop Backend (PID=$nodePid, Port=$Port) -> $OutCsv (Press Ctrl+C to stop) ===" -ForegroundColor Cyan
 
 $startTime = Get-Date
 $prevWall = $startTime
@@ -37,22 +43,14 @@ $nodeProc = Get-Process -Id $nodePid
 $prevNodeCpu = if ($nodeProc) { $nodeProc.TotalProcessorTime.TotalSeconds } else { 0.0 }
 $prevLocustCpu = @{}
 
-$initRamWs = if ($nodeProc) { [math]::Round($nodeProc.WorkingSet64 / 1MB, 2) } else { 0.0 }
 $samples = 0
 $sumNodeCpu = 0.0
 $maxNodeCpu = 0.0
-$maxNodeRamWs = $initRamWs
-$lastNodeRamWs = $initRamWs
-$maxNodeRamPriv = 0.0
+$startNodeRam = 0.0
+$maxNodeRam = 0.0
+$endNodeRam = 0.0
 $maxLocustCpu = 0.0
-$maxLocustRam = 0.0
 $maxTimeWait = 0
-
-Write-Host "==========================================================================" -ForegroundColor Cyan
-Write-Host " DANG GIAM SAT ESHOP BACKEND (PID: $nodePid | Port: $Port)" -ForegroundColor Green
-Write-Host " File log CSV: $OutCsv (chu ky ${IntervalSec}s)" -ForegroundColor Yellow
-Write-Host " Nhan Ctrl + C de dung giam sat va xem bang tong ket." -ForegroundColor Gray
-Write-Host "==========================================================================" -ForegroundColor Cyan
 
 try {
     while ($true) {
@@ -64,7 +62,7 @@ try {
 
         $nodeProc = Get-Process -Id $nodePid
         if (-not $nodeProc) {
-            Write-Host "[WARN] Tien trinh Node.js (PID $nodePid) da dung!" -ForegroundColor Red
+            Write-Warning "Backend process PID=$nodePid stopped."
             break
         }
 
@@ -96,35 +94,29 @@ try {
             Add-Content -Path $OutCsv -Encoding UTF8
 
         $samples++
+        if ($samples -eq 1) { $startNodeRam = $nodeWsMb }
+        $endNodeRam = $nodeWsMb
         $sumNodeCpu += $nodeCpuPct
         if ($nodeCpuPct -gt $maxNodeCpu) { $maxNodeCpu = $nodeCpuPct }
-        if ($nodeWsMb -gt $maxNodeRamWs) { $maxNodeRamWs = $nodeWsMb }
-        if ($nodePrivMb -gt $maxNodeRamPriv) { $maxNodeRamPriv = $nodePrivMb }
+        if ($nodeWsMb -gt $maxNodeRam) { $maxNodeRam = $nodeWsMb }
         if ($locustCpuPct -gt $maxLocustCpu) { $maxLocustCpu = $locustCpuPct }
-        if ($locustRamMb -gt $maxLocustRam) { $maxLocustRam = $locustRamMb }
         if ($twCount -gt $maxTimeWait) { $maxTimeWait = $twCount }
-        $lastNodeRamWs = $nodeWsMb
 
-        $color = "White"
-        if ($nodeCpuPct -ge 80 -or $nodeWsMb -ge 300) { $color = "Red" }
-        elseif ($nodeCpuPct -ge 50 -or $nodeWsMb -ge 150) { $color = "Yellow" }
-
-        $timeShort = $now.ToString("HH:mm:ss")
-        Write-Host ("[{0} | +{1,5}s] Node CPU: {2,5}% | RAM: {3,6} MB (Priv {4,6} MB) | Locust CPU: {5,5}% | TIME_WAIT: {6}" -f $timeShort, $elapsed, $nodeCpuPct, $nodeWsMb, $nodePrivMb, $locustCpuPct, $twCount) -ForegroundColor $color
+        Write-Host ("[{0,6:F1}s] Node CPU: {1,5:F1}% | Node RAM: {2,6:F2} MB | Locust CPU: {3,5:F1}% | TIME_WAIT: {4}" -f $elapsed, $nodeCpuPct, $nodeWsMb, $locustCpuPct, $twCount)
 
         $prevWall = $now
         if ($DurationSec -gt 0 -and $elapsed -ge $DurationSec) { break }
     }
-} finally {
-    Write-Host "`n==========================================================================" -ForegroundColor Cyan
-    Write-Host " TONG KET GIAM SAT TAI NGUYEN ($samples mau -> $OutCsv)" -ForegroundColor Green
+}
+finally {
     if ($samples -gt 0) {
-        $avgNodeCpu = [math]::Round($sumNodeCpu / $samples, 1)
-        $deltaRam = [math]::Round($maxNodeRamWs - $initRamWs, 2)
-        Write-Host (" - Node.js CPU (1 nhan) : TB {0}% | Dinh {1}%" -f $avgNodeCpu, $maxNodeCpu) -ForegroundColor Yellow
-        Write-Host (" - Node.js RAM (WS)     : Khoi diem {0} MB -> Dinh {1} MB (+{2} MB) -> Cuoi {3} MB (Priv max: {4} MB)" -f $initRamWs, $maxNodeRamWs, $deltaRam, $lastNodeRamWs, $maxNodeRamPriv) -ForegroundColor Magenta
-        Write-Host (" - Locust (Python)      : CPU dinh {0}% | RAM dinh {1} MB" -f $maxLocustCpu, $maxLocustRam) -ForegroundColor White
-        Write-Host (" - TCP TIME_WAIT (3000) : Toi da {0} ket noi" -f $maxTimeWait) -ForegroundColor White
+        $avgCpu = [math]::Round($sumNodeCpu / $samples, 2)
+        $deltaRam = [math]::Round($endNodeRam - $startNodeRam, 2)
+        Write-Host "`n================ SUT HARDWARE MONITOR SUMMARY ================" -ForegroundColor Green
+        Write-Host ("Samples collected : {0} (saved to {1})" -f $samples, $OutCsv)
+        Write-Host ("Node.js CPU (1c)  : Avg = {0}% | Peak = {1}% (SLO < 80%)" -f $avgCpu, $maxNodeCpu)
+        Write-Host ("Node.js RAM (WS)  : Start = {0} MB | Peak = {1} MB | End = {2} MB (Delta = {3} MB, SLO < 300 MB)" -f $startNodeRam, $maxNodeRam, $endNodeRam, $deltaRam)
+        Write-Host ("Locust Generator  : Peak CPU = {0}% | Peak TIME_WAIT sockets = {1}" -f $maxLocustCpu, $maxTimeWait)
+        Write-Host "==============================================================" -ForegroundColor Green
     }
-    Write-Host "==========================================================================" -ForegroundColor Cyan
 }
