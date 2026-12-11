@@ -1,0 +1,29 @@
+{
+  "scenario": "smoke",
+  "total": {
+    "requests": 130,
+    "failures": 0,
+    "error_pct": 0.0,
+    "p95_ms": 9,
+    "p99_ms": 16
+  },
+  "phases": {
+    "flow": {
+      "requests": 130,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 9,
+      "p99_ms": 16
+    }
+  },
+  "assessment": {
+    "status": "PASS",
+    "p95_limit_ms": 500.0,
+    "error_limit_pct": 1.0
+  },
+  "assessment_phase": "all",
+  "active_seconds": 20.187999999998283,
+  "drain_seconds": 0.0,
+  "stress_events": [],
+  "phase_assignment": "request completion time; percentile histogram rounded to 1ms"
+}
