@@ -14,7 +14,7 @@
 | :--- | :---: | :--- |
 | **Trương Thành Phát** | k6 | [https://youtu.be/gHTq7LjLJao](https://youtu.be/gHTq7LjLJao) |
 | **Thái Thiên Phú** | JMeter | [https://youtu.be/-DFjuYtZvGs](https://youtu.be/-DFjuYtZvGs) |
-| **Lục Hoàng Tuấn** | Locust | [https://youtu.be/K2VuPEQWroA](https://youtu.be/K2VuPEQWroA) |
+| **Lục Hoàng Tuấn** | Locust | [https://youtu.be/ziHnrRVLAko](https://youtu.be/ziHnrRVLAko) |
 
 ---
 
@@ -33,4 +33,4 @@
 3. **Lục Hoàng Tuấn - Locust**:
    - Triển khai kịch bản kiểm thử viết bằng mã nguồn Python, khởi chạy giao diện điều khiển Web UI theo thời gian thực.
    - Quan sát đồ thị phân phối độ trễ, kiểm chứng hành vi người dùng ảo với Think Time ngẫu nhiên.
-   - Video link: [https://youtu.be/K2VuPEQWroA](https://youtu.be/K2VuPEQWroA)
+   - Video link: [https://youtu.be/ziHnrRVLAko](https://youtu.be/ziHnrRVLAko)

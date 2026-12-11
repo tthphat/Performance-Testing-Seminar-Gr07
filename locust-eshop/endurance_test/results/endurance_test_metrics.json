@@ -1,0 +1,43 @@
+{
+  "scenario": "endurance",
+  "total": {
+    "requests": 118333,
+    "failures": 0,
+    "error_pct": 0.0,
+    "p95_ms": 49,
+    "p99_ms": 74
+  },
+  "phases": {
+    "ramp_up": {
+      "requests": 1063,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 33,
+      "p99_ms": 49
+    },
+    "steady": {
+      "requests": 117264,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 49,
+      "p99_ms": 74
+    },
+    "drain": {
+      "requests": 6,
+      "failures": 0,
+      "error_pct": 0.0,
+      "p95_ms": 11,
+      "p99_ms": 11
+    }
+  },
+  "assessment": {
+    "status": "PASS",
+    "p95_limit_ms": 500.0,
+    "error_limit_pct": 1.0
+  },
+  "assessment_phase": "steady",
+  "active_seconds": 1800.1560000000009,
+  "drain_seconds": 0.01599999999962165,
+  "stress_events": [],
+  "phase_assignment": "request completion time; percentile histogram rounded to 1ms"
+}
