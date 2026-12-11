@@ -1,0 +1,8 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796995025638,117,1. POST /api/login,200,OK,Smoke Test Thread Group (1 VU) 1-1,text,true,,635,285,1,1,http://localhost:3000/api/login,117,0,57
+1796995025834,8,2. GET /api/products?search=,200,OK,Smoke Test Thread Group (1 VU) 1-1,text,true,,453,352,1,1,http://localhost:3000/api/products?search=phone,8,0,0
+1796995025846,4,3. GET /api/products/:id,200,OK,Smoke Test Thread Group (1 VU) 1-1,text,true,,451,341,1,1,http://localhost:3000/api/products/1,4,0,0
+1796995025851,5,4. POST /api/cart,200,OK,Smoke Test Thread Group (1 VU) 1-1,text,true,,294,421,1,1,http://localhost:3000/api/cart,5,0,0
+1796995025858,5,5. POST /api/apply-coupon,200,OK,Smoke Test Thread Group (1 VU) 1-1,text,true,,400,417,1,1,http://localhost:3000/api/apply-coupon,5,0,0
+1796995025866,21,6. POST /api/checkout,200,OK,Smoke Test Thread Group (1 VU) 1-1,text,true,,312,435,1,1,http://localhost:3000/api/checkout,21,0,0
+1796995025890,6,7. GET /api/orders/my-orders,200,OK,Smoke Test Thread Group (1 VU) 1-1,text,true,,418,347,1,1,http://localhost:3000/api/orders/my-orders,6,0,0

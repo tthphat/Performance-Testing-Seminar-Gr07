@@ -53,7 +53,7 @@ Mở Terminal tại thư mục `jmeter-eshop`:
 
 1. **Chạy Smoke Test:**
    ```powershell
-   jmeter -n -t smoke_test.jmx -l results/smoke_result.jtl
+   jmeter -n -t smoke_test.jmx -l results/smoke_result.jtl -e -o results/dashboard/
    ```
 
 2. **Chạy Baseline Load Test và Tự Động Sinh HTML Dashboard Báo Cáo:**
@@ -65,7 +65,12 @@ Mở Terminal tại thư mục `jmeter-eshop`:
    * `-l`: File lưu trữ log kết quả raw (`.jtl`).
    * `-e -o results/dashboard/`: Tự động tổng hợp và sinh thư mục báo cáo đồ thị HTML trực quan.
 
-3. **Xem Báo Cáo HTML:**
+3. **Chạy Spike  Test và Tự Động Sinh HTML Dashboard Báo Cáo:**
+   ```powershell
+   jmeter -n -t spike_test.jmx -l results_spike/spike.jtl -e -o results_spike/dashboard/
+   ```
+
+4. **Xem Báo Cáo HTML:**
    * Mở file `results/dashboard/index.html` trên trình duyệt để chụp ảnh các biểu đồ:
      - APDEX (Application Performance Index)
      - Response Times Over Time & Percentiles ($P50, P90, P95, P99$)
