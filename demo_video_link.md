@@ -13,7 +13,7 @@
 | Thành viên | Công cụ | Demo Link |
 | :--- | :---: | :--- |
 | **Trương Thành Phát** | k6 | [https://youtu.be/gHTq7LjLJao](https://youtu.be/gHTq7LjLJao) |
-| **Thái Thiên Phú** | JMeter | [https://youtu.be/-DFjuYtZvGs](https://youtu.be/-DFjuYtZvGs) |
+| **Thái Thiên Phú** | JMeter | [https://youtu.be/0pfGkvzYpkA](https://youtu.be/0pfGkvzYpkA) |
 | **Lục Hoàng Tuấn** | Locust | [https://youtu.be/ziHnrRVLAko](https://youtu.be/ziHnrRVLAko) |
 
 ---
