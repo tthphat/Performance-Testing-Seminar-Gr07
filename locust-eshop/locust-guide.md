@@ -1,240 +1,306 @@
-# Hướng dẫn thực hành kiểm thử hiệu năng EShop bằng Locust
+# SỔ TAY HƯỚNG DẪN KIỂM THỬ HIỆU NĂNG ESHOP VỚI LOCUST
 
-**Seminar T05 – Performance Testing, nhóm 07**
-**Người phụ trách Locust: Lục Hoàng Tuấn**
+* **Môn học:** Software Testing (CS423 / CSC15003) – FIT@HCMUS
+* **Chủ đề:** T05 – Performance Testing (Nhóm 07)
+* **Công cụ:** Locust `2.47.0` (`FastHttpUser` + `LoadTestShape`)
+* **Hệ thống kiểm thử (SUT):** EShop Backend (`Node.js` + `Express` + `SQLite` tại `http://127.0.0.1:3000`)
 
-## 1. Mục đích thực hành
+---
 
-Trong phần này, nhóm dùng Locust để gửi nhiều yêu cầu đến Backend API của EShop và quan sát thời gian phản hồi, số yêu cầu xử lý trong một giây và tỷ lệ lỗi. Các thao tác được chọn gồm đăng nhập, tìm kiếm, xem chi tiết và checkout.
+## 📑 Mục lục
 
-Locust mô phỏng người dùng bằng mã Python. Bài thực hành gửi HTTP request trực tiếp đến backend, nên kết quả chưa bao gồm thời gian trình duyệt tải giao diện, hình ảnh hoặc chạy JavaScript.
+- [0. Cấu trúc thư mục `locust-eshop/` và chức năng từng file](#0-cấu-trúc-thư-mục-locust-eshop-và-chức-năng-từng-file)
+- [1. Cài đặt môi trường & kiểm tra Locust](#1-cài-đặt-môi-trường--kiểm-tra-locust)
+- [2. Cách hoạt động của bộ kịch bản Locust](#2-cách-hoạt-động-của-bộ-kịch-bản-locust)
+- [3. Nạp dữ liệu kiểm thử với `seed_data.js` (4 Profile `D0` – `D3`)](#3-nạp-dữ-liệu-kiểm-thử-với-seed_datajs-4-profile-d0--d3)
+- [4. Chi tiết 6 kịch bản kiểm thử](#4-chi-tiết-6-kịch-bản-kiểm-thử)
+- [5. Hướng dẫn thực thi từng bước (Web UI, Headless, Giám sát & Biểu đồ)](#5-hướng-dẫn-thực-thi-từng-bước-web-ui-headless-giám-sát--biểu-đồ)
+- [6. Cách đọc kết quả & đối chiếu tiêu chuẩn SLO](#6-cách-đọc-kết-quả--đối-chiếu-tiêu-chuẩn-slo)
+- [7. Hạn chế của Locust, 3 Failure Modes & Xử lý lỗi thường gặp](#7-hạn-chế-của-locust-3-failure-modes--xử-lý-lỗi-thường-gặp)
 
-Nhóm thực hiện bốn kịch bản trong proposal: Smoke, Baseline, Spike và Endurance. Smoke được chạy trước để kiểm tra script và dữ liệu, sau đó mới chuyển sang tải cao hơn.
+---
 
-## 2. Các file trong thư mục
+## 0. Cấu trúc thư mục `locust-eshop/` và chức năng từng file
 
 ```text
 locust-eshop/
-├── smoke_test.py         # Luồng nghiệp vụ chạy một lần cho mỗi VU
-├── baseline_load.py      # 50 VUs, 5 phút, workload 70/25/5
-├── spike_test.py         # Tăng từ 50 lên 500 VUs
-├── endurance_test.py     # 50 VUs, 30 phút, workload 90/10
-├── common.py             # Request, assertions và đọc tài khoản
-├── seed_users.js         # Tạo tài khoản thử và xuất CSV
-├── users.csv             # Sinh sau khi seed, không đưa lên Git
-├── users.example.csv     # Mẫu cấu trúc tài khoản
-├── requirements.txt      # Locust 2.47.0
-├── locust-guide.md
-├── .gitignore
-└── results/              # Kết quả CSV và HTML
+├── common.py                  # Lớp nền EShopUser (FastHttpUser), Preflight, chia tài khoản 1:1 & chọn từ khóa động
+├── measurement.py             # Đo theo giai đoạn, tính P95/P99, chấm SLO và tự lưu HTML + JSON vào results/
+├── seed_data.js               # Nạp users, sản phẩm, đơn hàng & mã giảm giá vào SQLite theo 4 mức D0 / D1 / D2 / D3
+├── monitor_sut.ps1            # Giám sát CPU (% 1 nhân), RAM và cổng TIME_WAIT của đúng tiến trình Backend cổng 3000
+├── generate_charts.py         # Vẽ biểu đồ PNG từ các file CSV kết quả vào đúng thư mục results/ của từng kịch bản
+│
+├── smoke_test/
+│   ├── smoke_test.py          # Kịch bản 1: Smoke Test (10 VU / ~20s, profile D1)
+│   └── results/               # Lưu báo cáo HTML, JSON, CSV và log CPU/RAM của Smoke Test
+├── baseline_load_test/
+│   ├── baseline_load.py       # Kịch bản 2: Baseline Load (50 VU / 5 phút, profile D1)
+│   └── results/               # Lưu kết quả và baseline_chart.png
+├── volume_test/
+│   ├── volume_test.py         # Kịch bản 3: Volume Sweep (100 VU qua 4 mức DB D0 -> D3)
+│   └── results/               # Lưu kết quả và volume_chart.png
+├── spike_test/
+│   ├── spike_test.py          # Kịch bản 4: Spike Test (50 -> 500 -> 50 VU / 5 phút, profile D2)
+│   └── results/               # Lưu kết quả và spike_chart.png
+├── stress_test/
+│   ├── stress_test.py         # Kịch bản 5: Stress Test (50 -> 1,200 VU, profile D1 & D2, có AUTO_STOP)
+│   └── results/               # Lưu kết quả và stress_chart.png
+├── endurance_test/
+│   ├── endurance_test.py      # Kịch bản 6: Endurance Test (100 VU / 30 phút, profile D1)
+│   └── results/               # Lưu kết quả và endurance_chart.png
+│
+├── users.csv                  # Danh sách tài khoản test (tự sinh khi chạy seed_data.js)
+├── keywords.csv               # Danh sách từ khóa dự phòng (tự sinh theo profile DB)
+├── requirements.txt           # Các gói Python cần cài đặt
+├── locust-guide.md            # Tài liệu hướng dẫn sử dụng (file này)
+└── .venv/                     # Môi trường ảo Python cục bộ (không đẩy lên Git)
 ```
 
-Mỗi kịch bản có file riêng để dễ chọn bài thử. Các hàm dùng chung nằm trong `common.py` để khi sửa API, nhóm không phải sửa lại cả bốn file. Không chạy `common.py` độc lập.
+---
 
-`users.csv`, `.venv`, bộ nhớ đệm Python và các file kết quả được bỏ qua trong Git. Khi lấy code về máy khác, cần cài môi trường và tạo lại CSV.
+## 1. Cài đặt môi trường & kiểm tra Locust
 
-## 3. Chuẩn bị môi trường
+### 1.1. Yêu cầu trước khi bắt đầu
+* **Python 3.10+** (dùng để chạy Locust và script vẽ biểu đồ).
+* **Node.js 18+** (dùng để chạy EShop Backend và script nạp dữ liệu `seed_data.js`).
 
-### 3.1. Kiểm tra công cụ
-
-Máy thực hành cần Python 3.12, Node.js và npm. Mở PowerShell và kiểm tra:
-
-```powershell
-py -3.12 --version
-node --version
-npm --version
-```
-
-Nếu lệnh không được nhận diện, kiểm tra phần cài đặt hoặc PATH trước khi làm tiếp. Bài này kiểm thử API nên không cần mở frontend web/admin.
-
-### 3.2. Cài thư viện backend
-
-Trên máy hiện tại, mở PowerShell và chạy:
+### 1.2. Cài đặt trong môi trường ảo `.venv`
+Mở PowerShell và di chuyển vào thư mục `locust-eshop/`:
 
 ```powershell
-Set-Location -LiteralPath '..\eshop-sut\backend'
-npm install
-```
+# Bước 1: Tạo môi trường ảo (bỏ qua nếu thư mục .venv đã tồn tại)
+python -m venv .venv
 
-Nếu dùng máy khác, thay phần đường dẫn repository cho đúng máy đó. Bước này cài các thư viện EShop, gồm `sqlite3` mà script tạo tài khoản cần dùng. Chưa khởi động backend ở bước này vì nhóm chuẩn bị dữ liệu trước.
-
-### 3.3. Cài Locust
-
-Từ thư mục backend ở bước trên, chuyển sang Locust:
-
-```powershell
-Set-Location ..\..\locust-eshop
-py -3.12 -m venv .venv
+# Bước 2: Cài đặt Locust và các thư viện cần thiết
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m locust --version
+
+# Bước 3: Kiểm tra phiên bản Locust
+.\.venv\Scripts\python.exe -m locust -V
+```
+Kết quả hiển thị `locust 2.47.0` là cài đặt thành công.
+
+*(Nếu muốn chạy bằng Docker thay vì cài Python trực tiếp:)*
+```powershell
+docker run --rm -p 8089:8089 -v ${PWD}:/mnt/locust locustio/locust `
+  -f /mnt/locust/smoke_test/smoke_test.py --host http://host.docker.internal:3000
 ```
 
-Kết quả cần hiển thị Locust 2.47.0. Hướng dẫn gọi trực tiếp Python trong `.venv` nên không cần kích hoạt môi trường bằng `Activate.ps1`. Cách này giúp tránh dùng nhầm Python chưa có Locust.
+---
 
-## 4. Tạo tài khoản và mở backend
+## 2. Cách hoạt động của bộ kịch bản Locust
 
-### 4.1. Tạo dữ liệu trước bài đo
+Toàn bộ logic nghiệp vụ dùng chung được đặt trong [common.py](common.py) và kế thừa bởi cả 6 kịch bản, đáp ứng đầy đủ 3 trụ cột kiểm thử hiệu năng:
 
-Tại `locust-eshop`, chạy:
+### 2.1. Record & Playback (thu thập luồng từ trình duyệt)
+Để xây dựng kịch bản sát với ứng dụng thật, luồng API được thu thập bằng cách mở EShop trên Chrome/Edge → **DevTools (F12)** → tab **Network** (tích *Preserve log*) → thực hiện trọn chuỗi thao tác mua hàng → xuất file `.har` → chuyển sang khung script Python (`har2locust`), sau đó chuẩn hóa lại các phần xử lý token động, tài khoản riêng và kiểm tra dữ liệu trả về.
 
+### 2.2. Bốn cơ chế cốt lõi trong `common.py`
+1. **Data-Driven & chia tài khoản 1:1 (`on_start` / `on_stop`):**
+   * Đọc danh sách tài khoản từ `users.csv` vào hàng đợi `gevent.queue.Queue`.
+   * Khi bắt đầu (`on_start`), mỗi VU lấy riêng 1 tài khoản, nghỉ ngẫu nhiên 1 khoảng ngắn để tránh dồn cục đăng nhập, gọi `POST /api/login` đúng 1 lần rồi giữ JWT Token cho cả phiên. Khi kết thúc (`on_stop`), VU trả tài khoản lại vào hàng đợi.
+2. **Think Time (`wait_time = between(1.0, 3.0)`):**
+   * Mỗi VU nghỉ ngẫu nhiên `1–3 giây` giữa các thao tác để mô phỏng tốc độ đọc/bấm của người dùng thật thay vì gửi request liên tục không nghỉ.
+3. **Phân bổ tải dạng phễu bằng `@task`:**
+   * `@task(70)` → `search()`: tìm kiếm và duyệt danh sách sản phẩm (`GET /api/products`).
+   * `@task(25)` → `detail()`: xem chi tiết sản phẩm (`GET /api/products/:id`).
+   * `@task(5)` → `checkout()`: chuỗi đặt hàng 5 bước (`POST /api/cart` → `POST /api/apply-coupon` → `POST /api/checkout` → `POST /api/coupon-usage` → `GET /api/orders/my-orders`).
+     * Trong nhánh đặt hàng chia tiếp: **40%** dùng mã hợp lệ `STRESS50K`, **10%** thử mã hết hạn `EXPIRED` (kỳ vọng HTTP `400`), **50%** đặt hàng không dùng mã.
+4. **Checkpoint kiểm tra cả mã HTTP lẫn nội dung JSON (`catch_response=True`):**
+   * Mọi request đều đi qua hàm `checked()` để kiểm tra: mã HTTP đúng, JSON hợp lệ, giá sản phẩm đúng kiểu (kể cả ID chẵn trả giá dạng chuỗi), số tiền giảm giá khớp công thức, và `orderId` mới đặt có xuất hiện trong danh sách `my-orders`.
+   * Với nhánh `EXPIRED`, HTTP `400` kèm trường `error` được đánh dấu `response.success()` vì đây là phản hồi đúng nghiệp vụ.
+
+---
+
+## 3. Nạp dữ liệu kiểm thử với `seed_data.js` (4 Profile `D0` – `D3`)
+
+Mỗi lần khởi động lại `node server.js`, Backend EShop sẽ tự tạo lại bảng trống với chỉ **5 sản phẩm mẫu**. Script `seed_data.js` giúp nạp nhanh dữ liệu vào SQLite (gồm tài khoản `user1@eshop.com..` mật khẩu `Test1234!`, sản phẩm, đơn hàng cũ và mã `STRESS50K`), đồng thời tự tạo file `users.csv` và `keywords.csv`.
+
+### Bảng 4 mức dữ liệu (Profiles)
+
+| Profile | Lệnh chạy | Tài khoản | Sản phẩm (Tổng) | Đơn hàng cũ | Dùng cho kịch bản |
+| :---: | :--- | :---: | :---: | :---: | :--- |
+| **`D0`** | `node seed_data.js --profile D0` | 1,000 | 5 | 0 | Volume mốc đáy |
+| **`D1`** | `node seed_data.js --profile D1` | 1,500 | 1,005 | 500 | **Smoke, Baseline, Stress-D1, Endurance** |
+| **`D2`** | `node seed_data.js --profile D2` | 1,500 | 3,005 | 2,000 | **Spike, Stress-D2**, Volume mức trung |
+| **`D3`** | `node seed_data.js --profile D3` | 2,000 | 5,005 | 5,000 | Volume mức cao nhất |
+
+### Ghi chú quan trọng khi nạp dữ liệu
+* **Luôn bật `node server.js` trước khi chạy `seed_data.js`**, và **không khởi động lại server sau khi đã seed** (nếu khởi động lại server, DB sẽ bị xóa trắng về 5 sản phẩm và cần chạy lại `seed_data.js`).
+* Khi chuyển từ profile lớn sang profile nhỏ hơn (ví dụ từ `D2` về `D1`), hãy tắt rồi bật lại `node server.js` trước để làm sạch DB rồi mới chạy `node seed_data.js --profile D1`.
+* **Mã giảm giá `STRESS50K`:** Giảm 50,000 VND cho đơn trên 500,000 VND, giới hạn `100` lượt/tài khoản (đủ dùng cho bài chạy dài 30 phút mà không bị hết lượt giữa chừng).
+* **Từ khóa tìm kiếm động:** Khi chạy, VU tự lấy từ khóa ngẫu nhiên từ catalog thật theo 5 nhóm: `30%` rỗng (xem toàn bộ danh sách), `25%` từ khóa rộng, `25%` từ khóa vừa, `17%` sản phẩm cụ thể, `3%` không khớp (`nomatch_...`).
+* **Kiểm tra đầu vào (`run_preflight`):** Ngay khi Locust bắt đầu, hệ thống tự kiểm tra server, danh sách sản phẩm, đăng nhập tài khoản mẫu và mã `STRESS50K`. Nếu quên seed hoặc server chưa mở, Locust sẽ dừng ngay và in thông báo lỗi rõ ràng.
+
+---
+
+## 4. Chi tiết 6 kịch bản kiểm thử
+
+| Kịch bản | File | Profile | Cấu hình VUs & Thời gian | Mục tiêu kiểm thử |
+| :--- | :--- | :---: | :--- | :--- |
+| **1. Smoke** | `smoke_test/smoke_test.py` | `D1` | 10 VU / ~20s | Kiểm tra thông suốt mọi API, cả ID chẵn và nhánh coupon hết hạn 400. |
+| **2. Baseline** | `baseline_load_test/baseline_load.py` | `D1` | 50 VU / 5 phút | Đo tải chuẩn (`70/25/5`, tăng 30s → giữ 4p → giảm 30s) để chấm **PASS/FAIL SLO**. |
+| **3. Volume** | `volume_test/volume_test.py` | `D0 → D3` | 100 VU / 5p × 4 | Giữ nguyên VU, tăng dần DB từ 5 lên 5,005 sp để đo mức ảnh hưởng của dữ liệu. |
+| **4. Spike** | `spike_test/spike_test.py` | `D2` | 50 → 500 → 50 VU / 5p | Tăng vọt 10× trong 30s, giữ đỉnh 2 phút rồi hạ về 50 VU đo khả năng hồi phục. |
+| **5. Stress** | `stress_test/stress_test.py` | `D1` & `D2` | 50 → 1,200 VU | Tăng bậc (`50→150→300→500→800→1,200`, giữ 60s/bậc) tìm **SLO Breach**, **Breaking Point** và tự dừng (`AUTO_STOP`). |
+| **6. Endurance** | `endurance_test/endurance_test.py` | `D1` | 100 VU / 30 phút | Ngâm tải có ghi (`60/20/10/10`) để kiểm tra chậm dần theo thời gian & rò rỉ RAM. |
+
+**Cơ chế tự động tích hợp sẵn:**
+* **Tự điều khiển tải (`LoadTestShape`):** Cả 6 kịch bản đều có class `LoadTestShape` tự tăng/giảm VU theo thời gian (không cần nhập tay số VU trên Web UI).
+* **Tự lưu báo cáo (`measurement.py`):** Khi chạy xong (dù là Headless hay bấm Stop trên Web UI), hệ thống tự động lưu **`*_report.html`** và **`*_metrics.json`** vào thư mục `results/` của đúng kịch bản đó.
+
+---
+
+## 5. Hướng dẫn thực thi từng bước (Web UI, Headless, Giám sát & Biểu đồ)
+
+### Bước 1 — Khởi động Backend EShop (Terminal 1)
 ```powershell
-node seed_users.js
-(Import-Csv .\users.csv | Measure-Object).Count
-```
-
-Script thêm 500 tài khoản từ `user1@eshop.com` đến `user500@eshop.com` vào `eshop-sut/backend/database.sqlite`, rồi xuất `users.csv`. Tài khoản mới có mật khẩu thử nghiệm `Test1234!`. Nếu email đã tồn tại thì script bỏ qua, không đặt lại mật khẩu.
-
-CSV có các cột `email,password,id`; Locust dùng email và password để đăng nhập. Trên database thực hành hiện tại, lệnh đếm trả về 500. Smoke cần ít nhất 2 tài khoản khác email, Baseline cần 50 và Spike cần 500. Endurance chỉ đọc sản phẩm nên không cần tài khoản.
-
-Nếu backend đang chạy, dừng bằng `Ctrl+C` ở terminal backend trước khi seed. Tạo tài khoản trước bài đo để thời gian chuẩn bị không bị tính vào kết quả performance. Các bài có checkout sẽ tạo đơn thử trong database thực hành.
-
-### 4.2. Chạy backend ở terminal thứ hai
-
-Mở terminal khác và chạy:
-
-```powershell
-Set-Location -LiteralPath 'D:\HCM Ú\Năm 4\Testing\SUT_Performance_Testing\Performance-Testing-Seminar-Gr07\eshop-sut\backend'
+Set-Location "eshop-sut\backend"
 node server.js
 ```
+Chờ thấy dòng `Database initialized and seeded` trên màn hình (giữ cửa sổ này mở suốt quá trình kiểm thử).
 
-Giữ terminal này hoạt động trong suốt bài thử. Quay lại terminal Locust và kiểm tra:
+### Bước 2 — Bật giám sát CPU & RAM Backend (Terminal 2)
+Vì Locust chỉ đo ở phía client, mở thêm 1 cửa sổ PowerShell để ghi CPU/RAM của đúng tiến trình Node.js đang chạy ở cổng `3000`:
+```powershell
+Set-Location "locust-eshop"
+.\monitor_sut.ps1 -OutCsv baseline_load_test\results\baseline_D1_50vu_5m_mon.csv -Port 3000
+```
+* Thay tên file `-OutCsv` tương ứng với bài bạn sắp chạy (ví dụ `spike_test\results\spike_D2_50to500vu_5m_mon.csv`).
+* Khi bài test kết thúc, nhấn **`Ctrl + C`** ở cửa sổ này để dừng ghi và xem bảng tổng kết CPU/RAM.
+
+### Bước 3 — Nạp dữ liệu & Chạy kịch bản (Terminal 3)
+
+Bạn có thể chạy theo **2 chế độ**: **Web UI** (xem biểu đồ trực tiếp trên trình duyệt) hoặc **Headless** (chạy dòng lệnh tự động xuất đủ file).
+
+#### Chế độ A: Chạy trên Web UI (`http://localhost:8089`)
+1. Nạp dữ liệu đúng profile và khởi chạy Locust (không có cờ `--headless`):
+   ```powershell
+   Set-Location "locust-eshop"
+   node seed_data.js --profile D1
+   .\.venv\Scripts\python.exe -m locust -f baseline_load_test/baseline_load.py --host http://127.0.0.1:3000
+   ```
+2. Mở trình duyệt và truy cập **`http://localhost:8089`**.
+3. Bấm nút **Start** *(không cần điền Number of users hay Spawn rate vì `LoadTestShape` tự điều khiển)*.
+4. Theo dõi trực tiếp trên 3 tab chính:
+   * **Statistics:** xem số request, RPS, `P50`, `P95`, `P99` và tỷ lệ lỗi của từng API.
+   * **Charts:** xem 3 biểu đồ đường theo thời gian (*Total RPS*, *Response Times*, *Number of Users*).
+   * **Failures:** kiểm tra ngay nếu có lỗi HTTP hoặc lỗi checkpoint.
+5. Khi kịch bản chạy hết thời gian (hoặc bạn bấm **Stop**), file **`*_report.html`** và **`*_metrics.json`** sẽ tự lưu vào `<thư_mục_kịch_bản>/results/`. Bạn cũng có thể tải thêm CSV ở tab **Download Data**.
+
+#### Chế độ B: Chạy dòng lệnh Headless (tự chạy đến hết và lưu file)
+
+Ý nghĩa các tham số dùng trong lệnh:
+* `-f <file>`: đường dẫn file kịch bản cần chạy.
+* `--headless`: chạy không mở Web UI, tự dừng khi hết thời lượng.
+* `--host http://127.0.0.1:3000`: địa chỉ Backend EShop.
+* `--csv <tiền_tố> --csv-full-history`: xuất thêm file `*_stats.csv` và `*_stats_history.csv` từng giây (dùng để vẽ biểu đồ bằng `generate_charts.py`).
+* `--html <file>`: *(tùy chọn)* chỉ định tên file HTML riêng nếu muốn lưu nhiều lần chạy khác nhau trong cùng thư mục `results/` mà không bị ghi đè.
+
+Lệnh chạy cụ thể cho từng kịch bản (từ thư mục `locust-eshop/`):
 
 ```powershell
-(Invoke-WebRequest -Uri 'http://localhost:3000/api/products' -TimeoutSec 10).StatusCode
+# 1. Smoke Test (D1 - ~20s)
+node seed_data.js --profile D1
+.\.venv\Scripts\python.exe -m locust -f smoke_test/smoke_test.py --headless --host http://127.0.0.1:3000 `
+  --csv smoke_test/results/smoke_D1_10vu --csv-full-history
+
+# 2. Baseline Load Test (D1 - 50 VU / 5 phút)
+node seed_data.js --profile D1
+.\.venv\Scripts\python.exe -m locust -f baseline_load_test/baseline_load.py --headless --host http://127.0.0.1:3000 `
+  --csv baseline_load_test/results/baseline_D1_50vu_5m --csv-full-history
+
+# 3. Volume Sweep Test (chạy lần lượt D0 -> D1 -> D2 -> D3; đổi tên --html và --csv cho từng mức)
+node seed_data.js --profile D0
+.\.venv\Scripts\python.exe -m locust -f volume_test/volume_test.py --headless --host http://127.0.0.1:3000 `
+  --html volume_test/results/volume_D0_report.html --csv volume_test/results/volume_D0 --csv-full-history
+
+# 4. Spike Test (D2 - 50 -> 500 -> 50 VU / 5 phút)
+node seed_data.js --profile D2
+.\.venv\Scripts\python.exe -m locust -f spike_test/spike_test.py --headless --host http://127.0.0.1:3000 `
+  --csv spike_test/results/spike_D2_50to500vu_5m --csv-full-history
+
+# 5. Stress Test (chạy trên D1 và D2; có tự dừng AUTO_STOP)
+node seed_data.js --profile D1
+.\.venv\Scripts\python.exe -m locust -f stress_test/stress_test.py --headless --host http://127.0.0.1:3000 `
+  --html stress_test/results/stress_D1_report.html --csv stress_test/results/stress_D1 --csv-full-history
+
+node seed_data.js --profile D2
+.\.venv\Scripts\python.exe -m locust -f stress_test/stress_test.py --headless --host http://127.0.0.1:3000 `
+  --html stress_test/results/stress_D2_report.html --csv stress_test/results/stress_D2 --csv-full-history
+
+# 6. Endurance Test (D1 - 100 VU / 30 phút)
+node seed_data.js --profile D1
+.\.venv\Scripts\python.exe -m locust -f endurance_test/endurance_test.py --headless --host http://127.0.0.1:3000 `
+  --csv endurance_test/results/endurance_D1_100vu_30m --csv-full-history
 ```
 
-Kết quả cần là `200`. Mở thêm đường dẫn trên bằng trình duyệt để xem có dữ liệu sản phẩm không. Nếu API chưa hoạt động hoặc chưa có sản phẩm thì xử lý backend trước khi tăng tải.
+#### Tùy chỉnh nhanh thời gian hoặc số VU bằng biến môi trường
+Nếu muốn chạy thử ngắn hơn trước khi chạy đủ thời lượng, đặt biến môi trường PowerShell ngay trước lệnh `locust`:
+* **Baseline:** `$env:LOCUST_BASELINE_VUS='50'; $env:LOCUST_BASELINE_SECONDS='60'`
+* **Volume:** `$env:LOCUST_VOLUME_VUS='100'; $env:LOCUST_VOLUME_SECONDS='60'`
+* **Stress:** `$env:LOCUST_STRESS_STAGE_SEC='15'; $env:LOCUST_MAX_VUS='500'; $env:LOCUST_AUTO_STOP='1'`
+* **Endurance:** `$env:LOCUST_ENDURANCE_VUS='100'; $env:LOCUST_ENDURANCE_SECONDS='300'`
 
-## 5. Giải thích cách script hoạt động
+*(Chạy xong muốn trả về mặc định thì xóa biến bằng `Remove-Item Env:LOCUST_*`).*
 
-### 5.1. Tài khoản và thời gian nghỉ
-
-Ở Smoke, Baseline và Spike, mỗi VU lấy một tài khoản từ hàng đợi, đăng nhập khi bắt đầu và giữ tài khoản đến lúc dừng. Sau khi VU dừng, tài khoản được trả lại. Cách này giúp các VU đang hoạt động trong cùng bài không dùng chung tài khoản.
-
-Bài thực hành chạy một tiến trình Locust. Hàng đợi hiện tại chưa chia tài khoản giữa nhiều worker trên nhiều máy. Khi lấy số liệu, chạy từng kịch bản và từng công cụ lần lượt để tránh các bài cùng tạo tải lên backend.
-
-Giữa các tác vụ, VU nghỉ ngẫu nhiên 1–3 giây để mô phỏng thời gian thao tác. Riêng Smoke gom các bước thành một luồng chạy một lần rồi dừng, không chèn khoảng nghỉ giữa từng bước trong luồng đó.
-Trong riêng tác vụ search/list, 30% lần chọn dùng chuỗi rỗng để xem danh sách, 70% còn lại chọn một từ khóa ngẫu nhiên, giống cách k6 thực hiện.
-
-Ở Baseline và Spike, trọng số chọn tác vụ là 70 search/list, 25 detail và 5 checkout. Đây là xác suất chọn tác vụ, không phải cam kết đúng tỷ lệ HTTP request trong từng lần chạy. Login đầu phiên và request catalog phụ cũng được thống kê. Không nhầm tỷ lệ 70% search của toàn bài với tỷ lệ chọn từ khóa bên trong search.
-
-Ở Endurance, danh sách tác vụ chỉ còn 90% search/list và 10% detail; không đăng nhập và không checkout.
-
-### 5.2. JWT và assertions
-
-| Thao tác | API | Điều kiện kiểm tra |
-|---|---|---|
-| Login | `POST /api/login` | HTTP 200, JSON hợp lệ, token là chuỗi không rỗng |
-| Search/list | `GET /api/products?search=...` | HTTP 200, JSON là danh sách, mỗi sản phẩm có id |
-| Detail | `GET /api/products/:id` | HTTP 200, đúng id, giá là số dương |
-| Checkout | `POST /api/checkout` | HTTP 200, orderId là số nguyên dương |
-
-Token trả về từ login được gửi trong header `Authorization: Bearer <token>` khi checkout. Đây là JWT correlation: lấy dữ liệu từ phản hồi trước để dùng cho yêu cầu tiếp theo.
-
-Theo backend hiện tại, checkout nhận `total_amount` và `shipping_address`. Script dùng giá sản phẩm được chọn làm tổng tiền. Không thêm bước cart, coupon hoặc lịch sử đơn ngoài luồng đã chốt. Khi chưa có sản phẩm để chọn, script có thể gọi thêm API catalog.
-
-Hàm `checked()` dùng `catch_response=True` để đánh dấu lỗi nếu HTTP hoặc dữ liệu không đạt điều kiện. Vì vậy HTTP 200 vẫn có thể bị tính là thất bại khi JSON sai dạng hoặc thiếu token/orderId. Timeout cho mỗi request là 10 giây.
-
-## 6. Chạy bốn kịch bản
-
-Các lệnh dưới đây chạy tại `locust-eshop`, trong khi backend vẫn hoạt động ở terminal riêng. Chạy từng bài một, đợi bài trước kết thúc rồi mới chạy bài tiếp theo.
-
-Script có `LoadTestShape` điều khiển tải và thời lượng nên không cần thêm `--users`, `--spawn-rate`, `--run-time`, `TEST_PROFILE` hoặc `ENABLE_CHECKOUT`.
-
-### 6.1. Smoke Test
-
+### Bước 4 — Vẽ biểu đồ PNG vào `results/` của từng kịch bản
+Sau khi đã có file `*_stats.csv`, `*_stats_history.csv` và `*_mon.csv`, chạy:
 ```powershell
-.\.venv\Scripts\python.exe -m locust -f smoke_test.py --headless --host http://localhost:3000 --csv results/smoke --html results/smoke.html
+Set-Location "locust-eshop"
+python generate_charts.py
 ```
+Script sẽ tự động bỏ qua các bài chưa có dữ liệu và xuất ảnh PNG vào đúng thư mục `results/` của từng bài (ví dụ `baseline_load_test/results/baseline_chart.png`, `spike_test/results/spike_chart.png`).
 
-Bài chạy có 2 VUs trong cửa sổ 1 phút. Mỗi VU thực hiện login → search → detail → checkout một lần. Nếu login, search hoặc detail thất bại thì VU dừng, không tiếp tục với dữ liệu sai.
+---
 
-Khi dữ liệu phù hợp và không cần catalog phụ, kết quả mong đợi là 8 request: 2 login, 2 search, 2 detail và 2 checkout. VU xong luồng sẽ dừng ngay, nên số VU có thể về 0 trước khi hết phút. Đây là Smoke chạy một lần, không phải bài tạo tải liên tục.
+## 6. Cách đọc kết quả & đối chiếu tiêu chuẩn SLO
 
-Xem số lỗi và file failures trước khi chuyển Baseline. Exit code 0 chỉ cho biết chương trình kết thúc bình thường; vẫn phải đọc thống kê vì script chưa tự chấm đạt/chưa đạt theo SLO.
+### 6.1. Ý nghĩa các file trong `<kịch_bản>/results/`
+* **`*_report.html`**: Báo cáo HTML trực quan mở bằng trình duyệt (gồm bảng thống kê từng API, bảng phân vị `50%..99%` và 3 biểu đồ đường).
+* **`*_metrics.json`**: Kết quả chấm SLO tự động theo từng giai đoạn (`ramp_up`, `steady`, `ramp_down`, `drain`) và danh sách mốc sự kiện Stress (`slo_breach`, `breaking_point`, `auto_stop`).
+* **`*_stats.csv` & `*_stats_history.csv`**: Dữ liệu dạng bảng tổng hợp và lịch sử từng giây.
+* **`*_mon.csv`**: Log CPU (% 1 nhân), RAM (MB) và số kết nối `TIME_WAIT` của cả Backend và Locust.
+* **`*_chart.png`**: Biểu đồ tổng hợp độ trễ + CPU/RAM sinh bởi `generate_charts.py`.
 
-### 6.2. Baseline Load Test
+### 6.2. Bảng tiêu chuẩn đánh giá SLO
 
-```powershell
-.\.venv\Scripts\python.exe -m locust -f baseline_load.py --headless --host http://localhost:3000 --csv results/baseline --csv-full-history --html results/baseline.html
-```
+| Chỉ số | Ngưỡng đạt chuẩn | Áp dụng cho |
+| :--- | :---: | :--- |
+| **Độ trễ `P95`** | `<= 500 ms` | Smoke, Baseline, Volume, Endurance (giai đoạn ổn định `steady`) |
+| **Tỷ lệ lỗi HTTP** | `<= 1%` | Tất cả kịch bản (không tính HTTP `400` kỳ vọng của mã `EXPIRED`) |
+| **CPU Backend (`node`)** | `< 80%` (1 nhân) | Baseline & Endurance |
+| **RAM Backend (`node`)** | `< 300 MB` | Baseline & Endurance |
+| **Phục hồi sau Spike** | `P95 < 500 ms` trong ≤ 60s | Giai đoạn Recovery của Spike Test |
 
-Mục tiêu là 50 VUs ngay đầu bài, duy trì đến hết 5 phút; workload 70% search/list, 25% detail và 5% checkout. Tốc độ khởi tạo là 50 VUs/giây, nên vẫn có khoảng ngắn để tạo người dùng và đăng nhập.
+> **Cách phân biệt trạng thái:** **Smoke, Baseline, Volume, Endurance** được chấm trực tiếp `PASS / FAIL` theo SLO. Còn **Spike và Stress** có trạng thái `OBSERVATION` (quan sát), vì mục tiêu của 2 bài này là cố tình đẩy vượt ngưỡng để đo khả năng phục hồi và tìm điểm gãy.
 
-Kết quả được dùng làm mốc so sánh cho Spike. Nhóm lấy P50, P95, P99, RPS và tỷ lệ lỗi. Ghi nhận thời lượng thực tế vì khi kết thúc có thể còn request đang xử lý.
+---
 
-### 6.3. Spike Test
+## 7. Hạn chế của Locust, 3 Failure Modes & Xử lý lỗi thường gặp
 
-```powershell
-.\.venv\Scripts\python.exe -m locust -f spike_test.py --headless --host http://localhost:3000 --csv results/spike --csv-full-history --html results/spike.html
-```
+### 7.1. Bốn hạn chế cốt lõi của Locust
+1. **Hiệu năng đơn luồng kém hơn k6 (Python + GIL):** Một process Locust dùng `HttpUser` (`requests`) tiêu tốn nhiều CPU hơn k6 (Go). *Khắc phục:* dùng **`FastHttpUser`** (`geventhttpclient`, nhanh hơn 3–5 lần — đã áp dụng trong `common.py`) hoặc chạy phân tán **`--master` / `--worker`** trên nhiều nhân/máy.
+2. **Chỉ kiểm thử ở tầng giao thức mạng:** Không chạy trình duyệt thật nên không đo được thời gian render DOM, CSS, JS (LCP, CLS).
+3. **Ít giao thức doanh nghiệp có sẵn hơn JMeter:** Mặc định chỉ mạnh HTTP/HTTPS; các giao thức khác (gRPC, WebSocket, MQTT, JDBC) cần cài thêm plugin hoặc tự viết client bằng Python.
+4. **Không tự đo CPU/RAM server & mặc định là Closed Model:** Locust là công cụ black-box nên cần chạy kèm `monitor_sut.ps1`, và cần hiểu cơ chế chờ phản hồi của Closed Model khi đọc RPS.
 
-| Thời gian từ lúc bắt đầu | VUs mục tiêu | Nội dung quan sát |
-|---|---|---|
-| 0–60 giây | 50 | Tình trạng trước tăng tải |
-| 60–90 giây | Tăng 50 lên 500 | Phản ứng khi truy cập tăng nhanh |
-| 90–210 giây | 500 | Độ trễ và lỗi ở tải đỉnh |
-| 210–240 giây | Giảm 500 về 50 | Hạ tải |
-| 240–300 giây | 50 | Phục hồi sau khi hạ tải |
+### 7.2. Ba Failure Modes điển hình trên Locust
 
-Trong 90 giây recovery của proposal, nhóm chia thành 30 giây giảm tải và 60 giây quan sát tại 50 VUs. Workload giống Baseline, mỗi VU có tài khoản thử riêng và không dùng coupon.
+1. **Failure Mode 1 — Coordinated Omission (Cạm bẫy Closed Model):**
+   * *Nguyên nhân:* Khi Backend bị chậm hoặc nghẽn khóa ghi SQLite (phản hồi mất 5–10 giây), các VU của Locust phải đứng chờ response mới gửi tiếp request sau.
+   * *Hậu quả:* Tỷ lệ lỗi vẫn báo **`0%`**, nhưng thực tế **tổng thông lượng RPS tụt mạnh**, che giấu tình trạng nghẽn của hệ thống.
+   * *Khắc phục:* Luôn đọc song song cả **RPS** lẫn **Latency** (không chỉ nhìn Error Rate); cân nhắc dùng `constant_throughput` / `constant_pacing` (kèm đủ số VU) hoặc tăng worker.
+2. **Failure Mode 2 — Silent HTTP 200 (Pass ảo khi lỗi nghiệp vụ):**
+   * *Nguyên nhân:* API trả mã HTTP `200 OK` nhưng nội dung JSON bên trong lại báo lỗi nghiệp vụ (ví dụ thiếu `orderId` hoặc `{"success": false}`).
+   * *Hậu quả:* Nếu không kiểm tra body bằng `catch_response=True`, Locust báo xanh 0% lỗi dù không tạo được đơn hàng nào.
+   * *Khắc phục:* Bọc mọi request trong `with self.client.request(..., catch_response=True)` và kiểm tra sâu các trường JSON bắt buộc (đã cài sẵn trong hàm `checked()` của `common.py`).
+3. **Failure Mode 3 — Nghẽn ở chính máy phát tải (Client-side Bottleneck):**
+   * *Biểu hiện 1 (Cạn cổng `TIME_WAIT` trên Windows):* Nếu tắt Keep-Alive (`Connection: close`) hoặc dùng client không tái sử dụng socket ở tải 500+ VU, Windows sẽ tồn đọng hàng nghìn cổng `TIME_WAIT`, gây lỗi `BindException` và làm tăng `P95` giả tạo.
+   * *Biểu hiện 2 (Nghẽn CPU Python / GIL):* Chạy `HttpUser` đơn tiến trình ở tải cao khiến Locust báo cảnh báo **`"CPU usage above 90%"`**, làm sai lệch thời gian đo.
+   * *Khắc phục:* Dùng **`FastHttpUser`**, theo dõi thêm cột `locust_cpu_core_pct` và `time_wait_count` trong `*_mon.csv`, và chạy `--master` + `--worker` khi cần vượt năng lực 1 nhân Python.
 
-Shape cập nhật mục tiêu theo thời gian, còn số VU thực tế có thể trễ nếu máy không tạo tải kịp. Khi phân tích cần xem cả history. Không dùng P95 toàn bài để kết luận riêng giai đoạn 500 VUs; xem các khoảng trước Spike, tải đỉnh và phục hồi.
-
-### 6.4. Endurance Test
-
-Chỉ chạy sau khi Baseline và Spike đã hoàn thành, script hoạt động đúng và máy còn đủ thời gian cho bài 30 phút.
-
-```powershell
-.\.venv\Scripts\python.exe -m locust -f endurance_test.py --headless --host http://localhost:3000 --csv results/endurance --csv-full-history --html results/endurance.html
-```
-
-Mục tiêu là 50 VUs trong 30 phút, với 90% search/list và 10% detail. So sánh đầu, cuối và diễn biến bài chạy để xem thời gian phản hồi hoặc lỗi có tăng dần không. Kết quả chỉ phản ánh khoảng 30 phút thực hành.
-
-Nếu nhận xét về bộ nhớ thì phải đo RAM theo thời gian. Không kết luận có hay không có memory leak chỉ từ một số đo cuối bài.
-
-## 7. Đọc và lưu kết quả
-
-### 7.1. Ý nghĩa tùy chọn và file xuất
-
-| Tùy chọn | Tác dụng |
-|---|---|
-| `-f` | Chọn file kịch bản |
-| `--headless` | Chạy bằng dòng lệnh |
-| `--host` | Địa chỉ backend |
-| `--csv` | Tiền tố của các file CSV |
-| `--csv-full-history` | Ghi history chi tiết theo nhóm request ngoài dòng tổng hợp |
-| `--html` | Xuất báo cáo HTML |
-
-Ví dụ, sau Baseline, xem các file trong `results`:
-
-| File | Dùng để làm gì? |
-|---|---|
-| `baseline_stats.csv` | Tổng request, số lỗi, thời gian phản hồi, phân vị và RPS |
-| `baseline_stats_history.csv` | Xem diễn biến thống kê theo thời gian |
-| `baseline_failures.csv` | Xem loại lỗi và số lần gặp |
-| `baseline_exceptions.csv` | Xem ngoại lệ trong code Python nếu có |
-| `baseline.html` | Xem báo cáo và chụp minh chứng |
-
-Mở báo cáo bằng trình duyệt hoặc chạy:
-
-```powershell
-Start-Process .\results\baseline.html
-```
-
-## 8. Lỗi thường gặp và cách kiểm tra
-
-| Hiện tượng | Cách xử lý |
-|---|---|
-| `No module named locust` | Dùng Python trong `.venv`, cài lại bằng `-m pip install -r requirements.txt` |
-| Thiếu `users.csv` | Chạy `node seed_users.js` tại `locust-eshop` |
-| `Need 500 distinct test accounts` | CSV chưa đủ email khác nhau; chạy lại seed và đếm dữ liệu |
-| Seed không tìm thấy `sqlite3` | Chạy `npm install` tại `eshop-sut/backend` |
-| Connection refused | Kiểm tra backend còn chạy, đúng cổng 3000 và API products truy cập được |
-| Login 401/403 | Kiểm tra CSV, mật khẩu và trạng thái khóa; seed không đặt lại tài khoản cũ |
-| HTTP 200 vẫn báo lỗi | Xem assertion: JSON sai dạng, thiếu token/orderId, sai id hoặc giá không hợp lệ |
-| Smoke ít hơn 8 request | Kiểm tra bước trước có thất bại hoặc search trả danh sách rỗng khiến luồng dừng không |
-| Có dòng `[catalog]` | Script lấy thêm dữ liệu để chọn sản phẩm; request này được tính vào thống kê |
-| History chưa có dữ liệu | Kiểm tra đã phát sinh request và bài chạy đủ lâu để ghi history chưa |
-| Spike chưa đạt 500 VUs | Kiểm tra lỗi login, tài khoản và tài nguyên máy tạo tải; đối chiếu mục tiêu với history |
-| Lệnh cũ tìm `locustfile.py` | Chọn đúng một trong bốn file kịch bản hiện tại |
+### 7.3. Xử lý nhanh các lỗi hay gặp khi chạy local
+* **Lỗi `Need 1200 distinct test accounts; found ...`:** Số tài khoản trong `users.csv` ít hơn số VU kịch bản cần → chạy lại `node seed_data.js --profile D1` (1,500 users) hoặc `D2` (1,500 users).
+* **Preflight báo `FAILED: login ... returned 401`:** Server vừa khởi động lại nên DB bị reset về mặc định → chạy lại `node seed_data.js --profile ...` (không tắt server sau khi seed).
+* **`monitor_sut.ps1` báo không tìm thấy tiến trình cổng 3000:** Backend `node server.js` chưa được bật ở Terminal 1.
+* **`python generate_charts.py` báo thiếu `matplotlib`:** Cài thêm bằng `pip install matplotlib numpy` (hoặc chạy bằng Python hệ thống đã cài sẵn `matplotlib`).
