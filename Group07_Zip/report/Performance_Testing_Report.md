@@ -1065,6 +1065,7 @@ Thứ tự xử lý tuần tự trong mỗi bước lặp của một Thread
 | Smoke Test | 7 |  8.70 | 2 | 2 | 42 | 85 | 110 | 0.00% |
 | Baseline Load   | 46,038 | 153.84 | 1 | 5 | 7 | 4 | 9 | 12.85% |
 | Spike Test | 162,012  | 678.33   | 0 | 144  | 194  | 215 | 497 | 77.96% |
+| Endurance Test | 37,966  | 46.85  | 1 | 3 | 4 | 5 | 6 | 0.13%  |
 
 	Nhận xét tổng quan: 
 
@@ -1103,6 +1104,12 @@ Thứ tự xử lý tuần tự trong mỗi bước lặp của một Thread
      * Hiện tượng đo được: Khi dồn tải đột biến, thông lượng bùng nổ lên 678.33 req/s, kéo theo độ trễ P95 tăng vọt lên 215 ms và P99 chạm 497 ms. Tỷ lệ lỗi chạm ngưỡng 77.96%.
 
      * Nguyên nhân cốt lõi (Root Cause Bottlenecks): Sự kết hợp giữa cạn kiệt cổng ephemeral phía máy phát tải Windows (84,990 lỗi java.net.BindException), bão hòa hàng đợi kết nối TCP của Node.js (1,727 lỗi HttpHostConnectException), và chi phí chuyển đổi ngữ cảnh (Context Switching) của mô hình Thread-based (500 Java Threads) trong JMeter khi chạy chung máy với SUT.
+
+   * Kịch bản Endurance Test
+
+     * Độ ổn định thời gian phản hồi: So sánh độ trễ P95/P99 giữa giai đoạn đầu, giữa và cuối bài test để kết luận hệ thống có bị suy giảm hiệu năng theo thời gian (latency drift) khi số lượng bản ghi đơn hàng trong SQLite tăng dần hay không. (Ở mẫu thực đo endurance.jtl, độ trễ giữ rất ổn định với P50 \= 3 ms, P95 \= 5 ms, P99 \= 6 ms).
+
+     * Tỷ lệ lỗi & Điểm nghẽn ghi: Khi 100 VUs chạy liên tục với 10% luồng tạo đơn (POST /api/checkout), nếu phát sinh lỗi cần phân tách rõ nguyên nhân: lỗi SQLITE\_BUSY: database is locked do khóa ghi đơn luồng của SQLite, hay lỗi java.net.BindException do cạn kiệt cổng ephemeral trên máy phát tải Windows.
 
 3. **Đề xuất cải tiến kiến trúc rút ra từ bài thực nghiệm**
 
